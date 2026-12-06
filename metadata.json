@@ -1,0 +1,6 @@
+{
+  "name": "MedRate — Verified Medicine Price Comparison",
+  "description": "Compare real, live-verified medicine prices across licensed Indian pharmacies, generic equivalents, and Jan Aushadhi centres in 10 Indian languages.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

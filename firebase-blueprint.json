@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and language preference for Savora.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth user UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address of the user.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "Preferred Indian language code.",
+          "enum": ["en", "hi", "bn", "te", "mr", "ta", "gu", "kn", "ml", "pa"],
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "preferredLanguage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecentSearch": {
+      "title": "RecentSearch",
+      "description": "Verified medicine price lookup saved in the user's private history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching parent user document.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "query": {
+          "type": "string",
+          "description": "Search term entered by the user.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "medicineName": {
+          "type": "string",
+          "description": "Verified medicine name returned by Savora.",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "officialMrp": {
+          "type": "number",
+          "description": "Verified All-India MRP in INR."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the search record was saved."
+        }
+      },
+      "required": [
+        "userId",
+        "query",
+        "medicineName",
+        "officialMrp",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents strictly owned by the authenticated user."
+    },
+    "/users/{userId}/recentSearches/{searchId}": {
+      "schema": { "$ref": "#/entities/RecentSearch" },
+      "description": "Private recent medicine price lookups scoped to the owning user."
+    }
+  }
+}
