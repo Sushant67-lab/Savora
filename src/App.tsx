@@ -224,52 +224,36 @@ function SavoraApp() {
     };
   }, [user]);
 
-  // Check camera & media permission on first authenticated open within 24h window
-  useEffect(() => {
-    if (!user) return;
-    let cancelled = false;
-
-    async function checkFirstOpenPermissions() {
-      let lastPrompted = 0;
-      try {
-        const raw = window.localStorage.getItem(STORAGE_MEDIA_PERM_TIME_KEY);
-        if (raw) lastPrompted = Number.parseInt(raw, 10) || 0;
-      } catch {
-        // Ignore storage restrictions
-      }
-
-      if (Date.now() - lastPrompted < PERMISSION_COOLDOWN_MS) {
-        return;
-      }
-
-      try {
-        if (navigator.permissions && navigator.permissions.query) {
-          const status = await navigator.permissions.query({
-            name: 'camera' as PermissionName,
-          });
-          if (status.state === 'granted') {
-            try {
-              window.localStorage.setItem(STORAGE_MEDIA_PERM_TIME_KEY, String(Date.now()));
-            } catch {
-              // Ignore storage restrictions
-            }
-            return;
-          }
-        }
-      } catch {
-        // Ignore Permissions API fallback differences
-      }
-
-      if (!cancelled) {
-        setShowPermissionPrompt(true);
-      }
+  const handleOpenCamera = useCallback(async () => {
+    let lastPrompted = 0;
+    try {
+      const raw = window.localStorage.getItem(STORAGE_MEDIA_PERM_TIME_KEY);
+      if (raw) lastPrompted = Number.parseInt(raw, 10) || 0;
+    } catch {
+      // Ignore storage restrictions
     }
 
-    void checkFirstOpenPermissions();
-    return () => {
-      cancelled = true;
-    };
-  }, [user]);
+    let permissionState: PermissionState | 'unknown' = 'unknown';
+    try {
+      if (navigator.permissions && navigator.permissions.query) {
+        const status = await navigator.permissions.query({
+          name: 'camera' as PermissionName,
+        });
+        permissionState = status.state;
+      }
+    } catch {
+      // Ignore Permissions API fallback differences
+    }
+
+    if (permissionState === 'granted' || Date.now() - lastPrompted < PERMISSION_COOLDOWN_MS) {
+      setShowPermissionPrompt(false);
+      setCameraOpen(true);
+      return;
+    }
+
+    setShowPermissionPrompt(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const saveRecentSearch = useCallback(
     async (searchTerm: string, searchResult: MedicineComparisonResult) => {
@@ -455,6 +439,7 @@ function SavoraApp() {
         // Permission denied or timed out; user can still pick saved media inside scanner
       }
     }
+    setCameraOpen(true);
   }
 
   async function handleSignOut() {
@@ -488,7 +473,7 @@ function SavoraApp() {
           onLanguageChange={handleLanguageChange}
           theme={theme}
           onToggleTheme={handleToggleTheme}
-          onOpenCamera={() => setCameraOpen(true)}
+          onOpenCamera={() => void handleOpenCamera()}
           userName={user.displayName || user.email}
           onSignOut={() => void handleSignOut()}
           t={t}
@@ -553,7 +538,7 @@ function SavoraApp() {
             category={category}
             onCategoryChange={setCategory}
             onSearch={handleSearch}
-            onOpenCamera={() => setCameraOpen(true)}
+            onOpenCamera={() => void handleOpenCamera()}
             isLoading={isLoading}
             t={t}
           />
