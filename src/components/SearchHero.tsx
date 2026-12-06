@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Search, ShieldCheck, IndianRupee, Scale, Pill, Camera } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
-import type { CatalogSuggestion, MedicineCategory } from '../types/medicine';
+import { motion } from 'motion/react';
+import type { MedicineCategory } from '../types/medicine';
 import type { TranslationStrings } from '../i18n/translations';
-import { suggestOfflineCatalog } from '../utils/offlineCatalog';
 
 interface SearchHeroProps {
   query: string;
@@ -38,72 +37,12 @@ export function SearchHero({
   t,
 }: SearchHeroProps) {
   const [imageError, setImageError] = useState(false);
-  const [suggestions, setSuggestions] = useState<CatalogSuggestion[]>([]);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const wrapperRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function handleOutsideClick(event: MouseEvent) {
-      if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
-        setDropdownOpen(false);
-      }
-    }
-    document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
-  }, []);
-
-  useEffect(() => {
-    const trimmed = query.trim();
-    const controller = new AbortController();
-
-    const timer = window.setTimeout(async () => {
-      try {
-        const res = await fetch(
-          `/api/medicines/suggest?q=${encodeURIComponent(trimmed)}&category=${encodeURIComponent(
-            category
-          )}`,
-          { signal: controller.signal }
-        );
-        const contentType = res.headers.get('content-type') || '';
-        if (!res.ok || !contentType.includes('application/json')) {
-          setSuggestions(suggestOfflineCatalog(trimmed, category, 8));
-          return;
-        }
-        const data = (await res.json()) as { suggestions?: CatalogSuggestion[] };
-        if (Array.isArray(data.suggestions)) {
-          setSuggestions(data.suggestions);
-        }
-      } catch (err: unknown) {
-        if (err instanceof DOMException && err.name === 'AbortError') return;
-        setSuggestions(suggestOfflineCatalog(trimmed, category, 8));
-      }
-    }, 150);
-
-    return () => {
-      window.clearTimeout(timer);
-      controller.abort();
-    };
-  }, [query, category]);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const trimmed = query.trim();
     if (!trimmed) return;
-    setDropdownOpen(false);
     onSearch(trimmed, category);
-  }
-
-  function handleSelectSuggestion(item: CatalogSuggestion) {
-    const searchLabel =
-      item.strength &&
-      item.strength !== 'Standard' &&
-      item.strength.length <= 15 &&
-      !item.brandName.toLowerCase().includes(item.strength.toLowerCase())
-        ? `${item.brandName} ${item.strength}`
-        : item.brandName;
-    onQueryChange(searchLabel);
-    setDropdownOpen(false);
-    onSearch(searchLabel, category);
   }
 
   return (
@@ -170,7 +109,7 @@ export function SearchHero({
               </div>
             </motion.div>
 
-            {/* Primary Rounded Search Form with 285+ Catalogue Autocomplete */}
+            {/* Primary Rounded Search Form */}
             <motion.form
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -178,27 +117,18 @@ export function SearchHero({
               onSubmit={handleSubmit}
               className="flex flex-col sm:flex-row gap-3"
             >
-              <div className="relative flex-1" ref={wrapperRef}>
+              <div className="relative flex-1">
                 <Search
                   className="w-5 h-5 text-slate-400 dark:text-slate-500 absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
                   type="text"
+                  autoComplete="off"
                   value={query}
-                  onFocus={() => setDropdownOpen(true)}
-                  onChange={(e) => {
-                    onQueryChange(e.target.value);
-                    setDropdownOpen(true);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Escape') {
-                      setDropdownOpen(false);
-                    }
-                  }}
+                  onChange={(e) => onQueryChange(e.target.value)}
                   placeholder={t.searchPlaceholder}
                   aria-label={t.searchPlaceholder}
-                  aria-autocomplete="list"
                   className="w-full min-h-[52px] pl-12 pr-13 py-3 text-base text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-full focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 dark:focus:ring-teal-500 dark:focus:border-teal-500 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-shadow"
                 />
                 <motion.button
@@ -212,50 +142,6 @@ export function SearchHero({
                 >
                   <Camera className="w-4 h-4" aria-hidden="true" />
                 </motion.button>
-
-                <AnimatePresence>
-                  {dropdownOpen && suggestions.length > 0 && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                      role="listbox"
-                      aria-label="Catalogue suggestions"
-                      className="absolute left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-lg py-1.5 z-30 max-h-72 overflow-y-auto"
-                    >
-                      {suggestions.map((item, idx) => (
-                        <motion.button
-                          key={item.productId}
-                          type="button"
-                          role="option"
-                          initial={{ opacity: 0, x: -6 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ duration: 0.14, delay: idx * 0.025 }}
-                          whileHover={{ x: 3 }}
-                          whileTap={{ scale: 0.99 }}
-                          onClick={() => handleSelectSuggestion(item)}
-                          className="w-full px-4 py-2.5 text-left flex items-center justify-between gap-3 hover:bg-teal-50/70 dark:hover:bg-slate-800/80 transition-colors cursor-pointer"
-                        >
-                          <div className="min-w-0">
-                            <div className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
-                              {item.brandName}
-                              {item.strength && item.strength !== 'Standard'
-                                ? ` · ${item.strength}`
-                                : ''}
-                            </div>
-                            <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                              {item.genericMedicineName} · {item.medicineSystem} · {item.packSize}
-                            </div>
-                          </div>
-                          <span className="font-mono text-xs font-semibold text-teal-700 dark:text-teal-400 shrink-0">
-                            ₹{item.mrpInr.toFixed(2)}
-                          </span>
-                        </motion.button>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
               </div>
 
               <motion.button

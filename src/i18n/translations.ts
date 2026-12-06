@@ -201,7 +201,7 @@ const en: TranslationStrings = {
   passwordLabel: 'Password',
   passwordPlaceholder: 'At least 6 characters',
   signInSubmit: 'Sign In to Savora',
-  signUpSubmit: 'Create Free Account',
+  signUpSubmit: 'Create Account',
   signingInLabel: 'Signing in...',
   signingUpLabel: 'Creating account...',
   signOutButton: 'Sign Out',

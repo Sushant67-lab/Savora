@@ -206,11 +206,11 @@ export function TopBar({
               </AnimatePresence>
             </div>
 
-            {/* Polished Rounded Hamburger Trigger */}
+            {/* Polished Rounded Hamburger Trigger with Smooth Rolling Animation */}
             <motion.button
               type="button"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.93 }}
+              whileHover={{ scale: 1.06 }}
+              whileTap={{ scale: 0.92 }}
               onClick={() => {
                 setDrawerOpen((prev) => !prev);
                 setLangMenuOpen(false);
@@ -218,11 +218,39 @@ export function TopBar({
               aria-expanded={drawerOpen}
               aria-label={t.menuButtonLabel}
               title={t.menuButtonLabel}
-              className="inline-flex flex-col items-center justify-center gap-[4.5px] w-10 h-10 bg-slate-100 dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-teal-950/60 border border-slate-200 dark:border-slate-700 hover:border-teal-300 dark:hover:border-teal-700 rounded-2xl shadow-xs transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 group"
+              className="inline-flex items-center justify-center w-10 h-10 bg-slate-100 dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-teal-950/60 border border-slate-200 dark:border-slate-700 hover:border-teal-300 dark:hover:border-teal-700 rounded-2xl shadow-xs transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 group"
             >
-              <span className="w-[18px] h-[2px] rounded-full bg-slate-700 dark:bg-slate-200 group-hover:bg-teal-700 dark:group-hover:bg-teal-400 transition-colors" />
-              <span className="w-[14px] h-[2px] rounded-full bg-teal-600 dark:bg-teal-400 transition-all group-hover:w-[18px]" />
-              <span className="w-[18px] h-[2px] rounded-full bg-slate-700 dark:bg-slate-200 group-hover:bg-teal-700 dark:group-hover:bg-teal-400 transition-colors" />
+              <motion.span
+                animate={{ rotate: drawerOpen ? 180 : 0 }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex flex-col items-center justify-center w-[18px] h-[14px]"
+                aria-hidden="true"
+              >
+                <motion.span
+                  animate={{
+                    y: drawerOpen ? 6 : 0,
+                    rotate: drawerOpen ? 45 : 0,
+                  }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute top-0 w-[18px] h-[2px] rounded-full bg-slate-700 dark:bg-slate-200 group-hover:bg-teal-700 dark:group-hover:bg-teal-400 transition-colors"
+                />
+                <motion.span
+                  animate={{
+                    opacity: drawerOpen ? 0 : 1,
+                    scaleX: drawerOpen ? 0 : 1,
+                  }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-[14px] h-[2px] rounded-full bg-teal-600 dark:bg-teal-400 transition-all group-hover:w-[18px]"
+                />
+                <motion.span
+                  animate={{
+                    y: drawerOpen ? -6 : 0,
+                    rotate: drawerOpen ? -45 : 0,
+                  }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute bottom-0 w-[18px] h-[2px] rounded-full bg-slate-700 dark:bg-slate-200 group-hover:bg-teal-700 dark:group-hover:bg-teal-400 transition-colors"
+                />
+              </motion.span>
             </motion.button>
           </div>
         </div>
@@ -237,21 +265,21 @@ export function TopBar({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => setDrawerOpen(false)}
               className="fixed inset-0 bg-slate-950/45 backdrop-blur-[2px]"
               aria-hidden="true"
             />
 
-            {/* Drawer Panel sliding in from Left */}
+            {/* Drawer Panel rolling smoothly in from Left */}
             <motion.aside
               role="dialog"
               aria-modal="true"
               aria-label={t.menuButtonLabel}
-              initial={{ x: '-100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ type: 'spring', stiffness: 360, damping: 36 }}
+              initial={{ x: '-100%', opacity: 0.7 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: '-100%', opacity: 0.7 }}
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10 w-80 max-w-[84vw] h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 rounded-r-3xl shadow-2xl flex flex-col overflow-hidden"
             >
               {/* Drawer Header */}
@@ -260,23 +288,26 @@ export function TopBar({
                   <SavoraMark />
                   <span>Savora</span>
                 </div>
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ rotate: 90, scale: 1.05 }}
+                  whileTap={{ scale: 0.92 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close menu"
                   className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </motion.button>
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto px-4 py-5 space-y-3">
+              <div className="flex-1 overflow-y-auto scroll-smooth px-4 py-5 space-y-3">
                 {userName && (
                   <motion.div
-                    initial={{ opacity: 0, x: -12 }}
+                    initial={{ opacity: 0, x: -18 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.22, delay: 0.05 }}
+                    transition={{ duration: 0.28, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                     className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3 mb-2"
                   >
                     <div className="w-10 h-10 rounded-full bg-teal-700 dark:bg-teal-600 text-white font-semibold text-sm flex items-center justify-center shrink-0">
@@ -297,10 +328,10 @@ export function TopBar({
                 {/* Scan Photo Action */}
                 <motion.button
                   type="button"
-                  initial={{ opacity: 0, x: -12 }}
+                  initial={{ opacity: 0, x: -18 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.22, delay: 0.1 }}
-                  whileHover={{ x: 2 }}
+                  transition={{ duration: 0.28, delay: 0.13, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ x: 3 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => {
                     setDrawerOpen(false);
@@ -324,10 +355,10 @@ export function TopBar({
                 {/* Theme Mode Switcher */}
                 <motion.button
                   type="button"
-                  initial={{ opacity: 0, x: -12 }}
+                  initial={{ opacity: 0, x: -18 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.22, delay: 0.15 }}
-                  whileHover={{ x: 2 }}
+                  transition={{ duration: 0.28, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ x: 3 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={onToggleTheme}
                   className="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"

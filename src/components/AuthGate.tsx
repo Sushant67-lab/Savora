@@ -348,49 +348,6 @@ export function AuthGate({
             })}
           </div>
 
-          {/* Google Sign In Button */}
-          <motion.button
-            type="button"
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => void handleGoogleSignIn()}
-            disabled={busy}
-            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 min-h-[44px] bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-300 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-800 dark:text-slate-100 transition-colors cursor-pointer disabled:opacity-60"
-          >
-            {isGoogleLoading ? (
-              <Loader2 className="w-4 h-4 animate-spin text-teal-700 dark:text-teal-400" />
-            ) : (
-              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="#4285F4"
-                  d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
-                />
-                <path
-                  fill="#EA4335"
-                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
-                />
-              </svg>
-            )}
-            <span>{t.continueWithGoogle}</span>
-          </motion.button>
-
-          {/* Divider */}
-          <div className="relative flex items-center py-0.5">
-            <div className="flex-grow border-t border-slate-200 dark:border-slate-800" />
-            <span className="shrink mx-3 text-xs font-medium text-slate-500 dark:text-slate-400">
-              {t.orEmailDivider}
-            </span>
-            <div className="flex-grow border-t border-slate-200 dark:border-slate-800" />
-          </div>
-
           {/* Inline error */}
           <AnimatePresence>
             {errorMessage && (
@@ -409,19 +366,23 @@ export function AuthGate({
           </AnimatePresence>
 
           {/* Email/Password Form */}
-          <form onSubmit={(e) => void handleEmailSubmit(e)} className="space-y-4">
+          <form
+            autoComplete="off"
+            onSubmit={(e) => void handleEmailSubmit(e)}
+            className="space-y-4"
+          >
             <AnimatePresence initial={false}>
               {mode === 'signup' && (
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden -mx-1 -my-1"
                 >
-                  <div className="space-y-1.5">
+                  <div className="space-y-1.5 px-1 py-1">
                     <label
-                      htmlFor="auth-fullname"
+                      htmlFor="savora-user-display"
                       className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                     >
                       {t.fullNameLabel}
@@ -432,16 +393,19 @@ export function AuthGate({
                         aria-hidden="true"
                       />
                       <input
-                        id="auth-fullname"
+                        id="savora-user-display"
+                        name="savora_user_display"
                         type="text"
                         required
                         maxLength={100}
-                        autoComplete="name"
+                        autoComplete="off"
+                        data-lpignore="true"
+                        data-form-type="other"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder={t.fullNamePlaceholder}
                         disabled={busy}
-                        className="w-full pl-10 pr-3.5 py-2.5 min-h-[44px] text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                        className="w-full pl-10 pr-3.5 py-2.5 min-h-[44px] text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition-shadow"
                       />
                     </div>
                   </div>
@@ -451,7 +415,7 @@ export function AuthGate({
 
             <div className="space-y-1.5">
               <label
-                htmlFor="auth-email"
+                htmlFor="savora-user-contact"
                 className="block text-xs font-medium text-slate-700 dark:text-slate-300"
               >
                 {t.emailLabel}
@@ -462,23 +426,26 @@ export function AuthGate({
                   aria-hidden="true"
                 />
                 <input
-                  id="auth-email"
+                  id="savora-user-contact"
+                  name="savora_user_contact"
                   type="email"
                   required
                   maxLength={254}
-                  autoComplete="email"
+                  autoComplete="off"
+                  data-lpignore="true"
+                  data-form-type="other"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t.emailPlaceholder}
                   disabled={busy}
-                  className="w-full pl-10 pr-3.5 py-2.5 min-h-[44px] text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                  className="w-full pl-10 pr-3.5 py-2.5 min-h-[44px] text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition-shadow"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
               <label
-                htmlFor="auth-password"
+                htmlFor="savora-user-secret"
                 className="block text-xs font-medium text-slate-700 dark:text-slate-300"
               >
                 {t.passwordLabel}
@@ -489,17 +456,19 @@ export function AuthGate({
                   aria-hidden="true"
                 />
                 <input
-                  id="auth-password"
+                  id="savora-user-secret"
+                  name="savora_user_secret"
                   type={showPassword ? 'text' : 'password'}
                   required
                   minLength={6}
                   maxLength={128}
-                  autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
+                  autoComplete="off"
+                  data-lpignore="true"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={t.passwordPlaceholder}
                   disabled={busy}
-                  className="w-full pl-10 pr-10 py-2.5 min-h-[44px] text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                  className="w-full pl-10 pr-10 py-2.5 min-h-[44px] text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition-shadow"
                 />
                 <button
                   type="button"
@@ -535,6 +504,49 @@ export function AuthGate({
               </span>
             </motion.button>
           </form>
+
+          {/* Divider */}
+          <div className="relative flex items-center py-0.5">
+            <div className="flex-grow border-t border-slate-200 dark:border-slate-800" />
+            <span className="shrink mx-3 text-xs font-medium text-slate-500 dark:text-slate-400">
+              or
+            </span>
+            <div className="flex-grow border-t border-slate-200 dark:border-slate-800" />
+          </div>
+
+          {/* Google Sign In Button (Placed below Sign In to Savora) */}
+          <motion.button
+            type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => void handleGoogleSignIn()}
+            disabled={busy}
+            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 min-h-[44px] bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-300 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-800 dark:text-slate-100 transition-colors cursor-pointer disabled:opacity-60"
+          >
+            {isGoogleLoading ? (
+              <Loader2 className="w-4 h-4 animate-spin text-teal-700 dark:text-teal-400" />
+            ) : (
+              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
+                />
+              </svg>
+            )}
+            <span>{t.continueWithGoogle}</span>
+          </motion.button>
 
           <p className="text-[11px] text-center text-slate-500 dark:text-slate-400 leading-relaxed">
             {t.comparisonOnlyNotice}
