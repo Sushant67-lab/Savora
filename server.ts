@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import fs from "fs";
+import http from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
@@ -1027,6 +1028,7 @@ async function verifyCatalogRecordLiveAndLearn(
 async function startServer() {
   initSelfLearningCatalog();
   const app = express();
+  const httpServer = http.createServer(app);
   app.use(express.json({ limit: "6mb" }));
 
   app.get("/api/health", (_req, res) => {
@@ -1236,8 +1238,51 @@ async function startServer() {
 
   if (process.env.NODE_ENV !== "production") {
     const { createServer: createViteServer } = await import("vite");
+    const hmrDisabled = process.env.DISABLE_HMR === "true";
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      plugins: [
+        {
+          name: "savora-vite-client-ws-fix",
+          enforce: "post",
+          transform(code, id) {
+            if (!id.includes("vite/dist/client/client.mjs")) return;
+            if (hmrDisabled) {
+              return {
+                code: code
+                  .replace(
+                    'console.debug("[vite] connecting...");',
+                    'console.debug("[vite] HMR disabled.");'
+                  )
+                  .replace(
+                    "transport.connect(createHMRHandler(handleMessage));",
+                    "Promise.resolve();"
+                  ),
+                map: null,
+              };
+            }
+            return {
+              code: code
+                .replace(
+                  /console\.error\(`\[vite\] failed to connect to websocket \(\$\{e\}\)\. `\);\s*throw e;/,
+                  'console.debug(`[vite] HMR websocket unavailable (${e}).`);\n\t\t\t\treturn;'
+                )
+                .replace(
+                  /console\.error\(`\[vite\] failed to connect to websocket\.[\s\S]*?`\);/,
+                  'console.debug("[vite] HMR websocket unavailable in proxy.");'
+                )
+                .replace(
+                  "transport.connect(createHMRHandler(handleMessage));",
+                  "transport.connect(createHMRHandler(handleMessage)).catch(() => {});"
+                ),
+              map: null,
+            };
+          },
+        },
+      ],
+      server: {
+        middlewareMode: true,
+        ws: hmrDisabled ? false : { server: httpServer },
+      },
       appType: "spa",
     });
     app.use(vite.middlewares);
@@ -1251,7 +1296,7 @@ async function startServer() {
     }
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
+  httpServer.listen(PORT, "0.0.0.0", () => {
     console.log(`Savora server running on http://0.0.0.0:${PORT}`);
   });
 }
