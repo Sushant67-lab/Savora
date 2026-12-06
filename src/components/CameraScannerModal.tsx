@@ -213,6 +213,13 @@ export function CameraScannerModal({
         }),
       });
 
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          'Photo recognition requires the full Savora server. Please type the medicine name in the search bar.'
+        );
+      }
+
       const data = (await response.json()) as { medicineName?: string; error?: string };
       if (!response.ok || !data.medicineName) {
         throw new Error(data.error || 'Could not detect medicine name from this photo.');

@@ -3,6 +3,7 @@ import { Search, ShieldCheck, IndianRupee, Scale, Pill, Camera } from 'lucide-re
 import { AnimatePresence, motion } from 'motion/react';
 import type { CatalogSuggestion, MedicineCategory } from '../types/medicine';
 import type { TranslationStrings } from '../i18n/translations';
+import { suggestOfflineCatalog } from '../utils/offlineCatalog';
 
 interface SearchHeroProps {
   query: string;
@@ -63,13 +64,18 @@ export function SearchHero({
           )}`,
           { signal: controller.signal }
         );
-        if (!res.ok) return;
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) {
+          setSuggestions(suggestOfflineCatalog(trimmed, category, 8));
+          return;
+        }
         const data = (await res.json()) as { suggestions?: CatalogSuggestion[] };
         if (Array.isArray(data.suggestions)) {
           setSuggestions(data.suggestions);
         }
-      } catch {
-        // Ignore aborted fetch
+      } catch (err: unknown) {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setSuggestions(suggestOfflineCatalog(trimmed, category, 8));
       }
     }, 150);
 
@@ -287,7 +293,7 @@ export function SearchHero({
 
               {!imageError ? (
                 <motion.img
-                  src="/assets/aistudio/image_a6aa46f4.png"
+                  src="./assets/aistudio/image_a6aa46f4.png"
                   alt="Medicine capsules blister strip, amber syrup bottle, vial, and pill container illustration"
                   referrerPolicy="no-referrer"
                   onError={() => setImageError(true)}

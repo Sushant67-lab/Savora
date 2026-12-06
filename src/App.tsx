@@ -29,6 +29,7 @@ import { TopBar } from './components/TopBar';
 import { SearchHero } from './components/SearchHero';
 import { ComparisonResults } from './components/ComparisonResults';
 import { CameraScannerModal } from './components/CameraScannerModal';
+import { searchOfflineCatalog } from './utils/offlineCatalog';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -326,6 +327,7 @@ function SavoraApp() {
       setIsLoading(true);
       setError(null);
 
+      let serverReturnedJson = false;
       try {
         const response = await fetch('/api/medicines/search', {
           method: 'POST',
@@ -338,6 +340,23 @@ function SavoraApp() {
           }),
         });
 
+        const contentType = response.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          const fallback = searchOfflineCatalog(cleaned, selectedCategory);
+          if (requestId !== activeRequestId.current) return;
+          if (!fallback) {
+            throw new Error(
+              `No match found in the 285-medicine catalogue for "${cleaned}". Please check the spelling.`
+            );
+          }
+          setResult(fallback);
+          if (!forceRefresh) {
+            void saveRecentSearch(cleaned, fallback);
+          }
+          return;
+        }
+
+        serverReturnedJson = true;
         const data = (await response.json()) as MedicineComparisonResult & {
           error?: string;
         };
@@ -354,6 +373,16 @@ function SavoraApp() {
         }
       } catch (err: unknown) {
         if (requestId !== activeRequestId.current) return;
+        if (!serverReturnedJson) {
+          const fallback = searchOfflineCatalog(cleaned, selectedCategory);
+          if (fallback) {
+            setResult(fallback);
+            if (!forceRefresh) {
+              void saveRecentSearch(cleaned, fallback);
+            }
+            return;
+          }
+        }
         const message =
           err instanceof Error
             ? err.message
