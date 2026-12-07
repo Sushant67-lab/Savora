@@ -22,6 +22,8 @@ interface TopBarProps {
   onToggleTheme: () => void;
   onOpenCamera: () => void;
   userName?: string | null;
+  userEmail?: string | null;
+  loginCount?: number | null;
   onSignOut?: () => void;
   t: TranslationStrings;
 }
@@ -70,6 +72,8 @@ export function TopBar({
   onToggleTheme,
   onOpenCamera,
   userName,
+  userEmail,
+  loginCount,
   onSignOut,
   t,
 }: TopBarProps) {
@@ -114,7 +118,7 @@ export function TopBar({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 transition-colors duration-150">
+      <header className="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors duration-150">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6">
           {/* Zone 1: Brand Logo & Wordmark */}
           <motion.a
@@ -267,7 +271,7 @@ export function TopBar({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => setDrawerOpen(false)}
-              className="fixed inset-0 bg-slate-950/45 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-slate-950/50"
               aria-hidden="true"
             />
 
@@ -302,7 +306,7 @@ export function TopBar({
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto scroll-smooth px-4 py-5 space-y-3">
+              <div className="flex-1 overflow-y-auto overscroll-contain scroll-smooth px-4 py-5 space-y-3">
                 {userName && (
                   <motion.div
                     initial={{ opacity: 0, x: -18 }}
@@ -317,9 +321,19 @@ export function TopBar({
                       <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
                         {userName}
                       </div>
-                      <div className="inline-flex items-center gap-1 text-[11px] text-teal-700 dark:text-teal-400 font-medium">
+                      {userEmail && userEmail !== userName && (
+                        <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                          {userEmail}
+                        </div>
+                      )}
+                      <div className="inline-flex items-center gap-1.5 text-[11px] text-teal-700 dark:text-teal-400 font-medium mt-0.5">
                         <ShieldCheck className="w-3 h-3 shrink-0" aria-hidden="true" />
-                        <span>Verified MRP Access</span>
+                        <span>{t.verifiedMrpAccess}</span>
+                        {typeof loginCount === 'number' && loginCount > 0 && (
+                          <span className="text-slate-500 dark:text-slate-400">
+                            · {t.loginCountLabel}: {loginCount}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </motion.div>
@@ -410,7 +424,7 @@ export function TopBar({
                   </motion.button>
                 )}
                 <p className="text-[11px] text-center text-slate-400 dark:text-slate-500">
-                  Savora · Pan-India MRP Verification
+                  {t.drawerFooterTagline}
                 </p>
               </div>
             </motion.aside>

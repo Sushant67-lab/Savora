@@ -88,20 +88,12 @@ export function SearchHero({
                       role="tab"
                       aria-selected={active}
                       onClick={() => onCategoryChange(key)}
-                      className={`relative px-3.5 py-1.5 min-h-[36px] text-xs font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+                      className={`relative px-3.5 py-1.5 min-h-[36px] text-xs font-medium rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
                         active
-                          ? 'text-slate-900 dark:text-slate-50'
+                          ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 shadow-sm'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
-                      {active && (
-                        <motion.span
-                          layoutId="categoryActivePill"
-                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 bg-white dark:bg-slate-950 rounded-xl shadow-sm"
-                          aria-hidden="true"
-                        />
-                      )}
                       <span className="relative z-10">{t.categories[key]}</span>
                     </button>
                   );
@@ -169,12 +161,10 @@ export function SearchHero({
               transition={{ type: 'spring', stiffness: 320, damping: 24 }}
               className="relative w-full min-h-[290px] lg:min-h-[340px] rounded-3xl overflow-hidden border-2 border-emerald-500 dark:border-emerald-400 bg-white flex items-center justify-center p-4 sm:p-6 pb-20 shadow-sm"
             >
-              {/* Soft ambient glow behind illustration */}
-              <motion.div
+              {/* Lightweight static radial glow behind illustration (no mobile GPU blur-2xl lag) */}
+              <div
                 aria-hidden="true"
-                animate={{ scale: [1, 1.06, 1], opacity: [0.35, 0.55, 0.35] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute w-56 h-56 rounded-full bg-emerald-100/70 blur-2xl pointer-events-none"
+                className="absolute w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.16)_0%,transparent_70%)] pointer-events-none"
               />
 
               {!imageError ? (
@@ -182,13 +172,12 @@ export function SearchHero({
                   src="./assets/aistudio/image_a6aa46f4.png"
                   alt="Medicine capsules blister strip, amber syrup bottle, vial, and pill container illustration"
                   referrerPolicy="no-referrer"
+                  decoding="async"
+                  loading="eager"
                   onError={() => setImageError(true)}
-                  animate={{ y: [0, -7, 0] }}
-                  transition={{
-                    duration: 4.5,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   whileHover={{ scale: 1.03 }}
                   className="relative z-10 w-full max-h-[225px] lg:max-h-[250px] object-contain select-none"
                 />

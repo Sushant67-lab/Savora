@@ -114,11 +114,22 @@ export function AuthGate({
   async function handleGoogleSignIn() {
     setErrorMessage(null);
     setIsGoogleLoading(true);
+    let timeoutId: number | undefined;
     try {
-      await signInWithPopup(auth, googleProvider);
+      await Promise.race([
+        signInWithPopup(auth, googleProvider),
+        new Promise<never>((_, reject) => {
+          timeoutId = window.setTimeout(() => {
+            reject(new Error('Google sign-in timed out. Please allow popups and try again.'));
+          }, 45000);
+        }),
+      ]);
     } catch (err: unknown) {
       setErrorMessage(getFriendlyAuthError(err));
     } finally {
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+      }
       setIsGoogleLoading(false);
     }
   }
@@ -153,6 +164,7 @@ export function AuthGate({
           await updateProfile(credential.user, {
             displayName: trimmedName.slice(0, 100),
           });
+          await credential.user.reload().catch(() => undefined);
           try {
             await sendEmailVerification(credential.user);
           } catch {
@@ -172,7 +184,7 @@ export function AuthGate({
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-150">
       {/* Top utility bar */}
-      <header className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
+      <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
             <svg viewBox="0 0 64 64" fill="none" className="w-8 h-8 shrink-0" aria-hidden="true">
@@ -300,7 +312,7 @@ export function AuthGate({
           <div className="space-y-2 text-center">
             <div className="inline-flex items-center gap-1.5 text-xs font-medium text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-900 px-3 py-1 rounded-md">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Pan-India Official MRP Verification</span>
+              <span>{t.authBadge}</span>
             </div>
             <h1 className="font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
               {mode === 'signin' ? t.signInTab : t.signUpTab}
@@ -374,13 +386,12 @@ export function AuthGate({
             <AnimatePresence initial={false}>
               {mode === 'signup' && (
                 <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden -mx-1 -my-1"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="space-y-1.5 px-1 py-1">
+                  <div className="space-y-1.5">
                     <label
                       htmlFor="savora-user-display"
                       className="block text-xs font-medium text-slate-700 dark:text-slate-300"
@@ -509,7 +520,7 @@ export function AuthGate({
           <div className="relative flex items-center py-0.5">
             <div className="flex-grow border-t border-slate-200 dark:border-slate-800" />
             <span className="shrink mx-3 text-xs font-medium text-slate-500 dark:text-slate-400">
-              or
+              {t.orShort}
             </span>
             <div className="flex-grow border-t border-slate-200 dark:border-slate-800" />
           </div>

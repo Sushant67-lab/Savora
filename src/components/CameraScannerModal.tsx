@@ -203,10 +203,13 @@ export function CameraScannerModal({
   async function identifyPhoto(base64: string) {
     setIsAnalyzing(true);
     setAnalysisError(null);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
     try {
       const response = await fetch('/api/medicines/identify-image', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           imageBase64: base64,
           mimeType: 'image/jpeg',
@@ -215,9 +218,7 @@ export function CameraScannerModal({
 
       const contentType = response.headers.get('content-type') || '';
       if (!contentType.includes('application/json')) {
-        throw new Error(
-          'Photo recognition requires the full Savora server. Please type the medicine name in the search bar.'
-        );
+        throw new Error(t.serverRequiredPhotoNote);
       }
 
       const data = (await response.json()) as { medicineName?: string; error?: string };
@@ -230,9 +231,14 @@ export function CameraScannerModal({
       onClose();
     } catch (err: unknown) {
       const msg =
-        err instanceof Error ? err.message : 'Unable to identify medicine from photo.';
+        err instanceof Error && err.name === 'AbortError'
+          ? 'Photo scan timed out on slow network. Please try again or type the medicine name.'
+          : err instanceof Error
+          ? err.message
+          : 'Unable to identify medicine from photo.';
       setAnalysisError(msg);
     } finally {
+      window.clearTimeout(timeoutId);
       setIsAnalyzing(false);
     }
   }
@@ -306,7 +312,7 @@ export function CameraScannerModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75"
           role="dialog"
           aria-modal="true"
           aria-labelledby="camera-scanner-title"
@@ -358,7 +364,7 @@ export function CameraScannerModal({
                       className="w-full h-full object-contain"
                     />
                     {isAnalyzing && (
-                      <div className="absolute inset-0 bg-slate-950/65 backdrop-blur-[2px] flex flex-col items-center justify-center gap-3 text-white p-4">
+                      <div className="absolute inset-0 bg-slate-950/75 flex flex-col items-center justify-center gap-3 text-white p-4">
                         <Loader2 className="w-7 h-7 animate-spin text-teal-400" aria-hidden="true" />
                         <p className="text-sm font-medium text-center">
                           {t.identifyingPhotoLabel}
@@ -427,7 +433,7 @@ export function CameraScannerModal({
                         }
                         aria-label={t.switchCameraButton}
                         title={t.switchCameraButton}
-                        className="absolute top-3 right-3 p-2.5 bg-slate-900/75 hover:bg-slate-900 text-white rounded-full backdrop-blur-sm transition-colors cursor-pointer"
+                        className="absolute top-3 right-3 p-2.5 bg-slate-900/85 hover:bg-slate-900 text-white rounded-full transition-colors cursor-pointer"
                       >
                         <SwitchCamera className="w-4 h-4" aria-hidden="true" />
                       </button>

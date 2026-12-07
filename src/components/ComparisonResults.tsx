@@ -95,14 +95,12 @@ export function ComparisonResults({
   return (
     <section id="compare" className="py-10 lg:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatePresence mode="wait">
           {isLoading ? (
             <motion.div
               key="loading"
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18 }}
+              transition={{ duration: 0.16 }}
               className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 sm:p-10 transition-colors"
             >
               <div className="flex items-center gap-3 mb-3">
@@ -123,10 +121,9 @@ export function ComparisonResults({
           ) : error ? (
             <motion.div
               key="error"
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
+              transition={{ duration: 0.16 }}
               className="bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/70 rounded-2xl p-8 transition-colors"
             >
               <div className="flex items-start gap-3">
@@ -159,16 +156,12 @@ export function ComparisonResults({
               transition={{ duration: 0.18 }}
               className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 sm:p-10 flex items-start gap-4 transition-colors"
             >
-              <motion.div
-                animate={{ scale: [1, 1.06, 1] }}
-                transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="p-3 bg-teal-50 dark:bg-teal-950/60 border border-teal-100 dark:border-teal-900 rounded-xl shrink-0"
-              >
+              <div className="p-3 bg-teal-50 dark:bg-teal-950/60 border border-teal-100 dark:border-teal-900 rounded-xl shrink-0">
                 <Search
                   className="w-5 h-5 text-teal-700 dark:text-teal-400"
                   aria-hidden="true"
                 />
-              </motion.div>
+              </div>
               <div>
                 <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
                   {t.emptyTitle}
@@ -181,10 +174,9 @@ export function ComparisonResults({
           ) : (
             <motion.div
               key={result.medicineName + result.verifiedAt}
-              initial={{ opacity: 0, y: 14, scale: 0.99 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xs transition-colors"
             >
               <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
@@ -355,11 +347,10 @@ export function ComparisonResults({
                     {showGuide && clinicalGuide && (
                       <motion.div
                         key="clinical-guide"
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                        className="overflow-hidden"
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 4 }}
+                        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                       >
                         <div className="mt-5 space-y-5 bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6">
                           {/* Why to Take & Medicine Description */}
@@ -443,11 +434,10 @@ export function ComparisonResults({
                     {showRecord && catalogRecord && (
                       <motion.div
                         key="catalog-record"
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                        className="overflow-hidden"
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 4 }}
+                        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                       >
                         <div className="mt-5 bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6 space-y-4">
                           <div className="flex items-center justify-between gap-3">
@@ -548,7 +538,6 @@ export function ComparisonResults({
               </div>
             </motion.div>
           )}
-        </AnimatePresence>
       </div>
     </section>
   );

@@ -2,7 +2,7 @@
   "entities": {
     "UserProfile": {
       "title": "UserProfile",
-      "description": "Authenticated user profile and language preference for Savora.",
+      "description": "Authenticated user profile, language preference, and login tracking for Savora.",
       "type": "object",
       "properties": {
         "uid": {
@@ -32,6 +32,24 @@
           "minLength": 2,
           "maxLength": 2
         },
+        "loginCount": {
+          "type": "integer",
+          "description": "Total number of times the user has signed in to Savora."
+        },
+        "reloginCount": {
+          "type": "integer",
+          "description": "Number of times the user has re-logged in after initial registration (loginCount - 1)."
+        },
+        "lastSignInTime": {
+          "type": "string",
+          "description": "Firebase Auth metadata lastSignInTime string used to detect each fresh login.",
+          "maxLength": 100
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the user's most recent login."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",
@@ -48,8 +66,55 @@
         "displayName",
         "email",
         "preferredLanguage",
+        "loginCount",
+        "reloginCount",
+        "lastSignInTime",
+        "lastLoginAt",
         "createdAt",
         "updatedAt"
+      ]
+    },
+    "LoginEvent": {
+      "title": "LoginEvent",
+      "description": "Individual sign-in / re-login log entry for the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching parent user document.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email at the time of login.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "provider": {
+          "type": "string",
+          "description": "Authentication provider used for this sign-in.",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "loginNumber": {
+          "type": "integer",
+          "description": "Cumulative login number for this event."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this sign-in was recorded."
+        }
+      },
+      "required": [
+        "userId",
+        "email",
+        "provider",
+        "loginNumber",
+        "createdAt"
       ]
     },
     "RecentSearch": {
@@ -99,6 +164,10 @@
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/UserProfile" },
       "description": "Private user profile documents strictly owned by the authenticated user."
+    },
+    "/users/{userId}/loginHistory/{loginId}": {
+      "schema": { "$ref": "#/entities/LoginEvent" },
+      "description": "Private sign-in and re-login history scoped to the owning user."
     },
     "/users/{userId}/recentSearches/{searchId}": {
       "schema": { "$ref": "#/entities/RecentSearch" },

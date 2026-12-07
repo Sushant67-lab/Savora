@@ -31,8 +31,30 @@ service cloud.firestore {
     }
 
     function isValidUserProfile(data, userId) {
-      return data.keys().hasAll(['uid', 'displayName', 'email', 'preferredLanguage', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'displayName', 'email', 'preferredLanguage', 'createdAt', 'updatedAt'])
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'email',
+          'preferredLanguage',
+          'loginCount',
+          'reloginCount',
+          'lastSignInTime',
+          'lastLoginAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'preferredLanguage',
+          'loginCount',
+          'reloginCount',
+          'lastSignInTime',
+          'lastLoginAt',
+          'createdAt',
+          'updatedAt'
+        ])
         && data.uid is string
         && data.uid.size() >= 1
         && data.uid.size() <= 128
@@ -47,8 +69,58 @@ service cloud.firestore {
         && data.preferredLanguage is string
         && data.preferredLanguage.size() == 2
         && data.preferredLanguage in ['en', 'hi', 'bn', 'te', 'mr', 'ta', 'gu', 'kn', 'ml', 'pa']
+        && data.loginCount is int
+        && data.loginCount >= 1
+        && data.loginCount <= 1000000
+        && data.reloginCount is int
+        && data.reloginCount >= 0
+        && data.reloginCount == data.loginCount - 1
+        && data.lastSignInTime is string
+        && data.lastSignInTime.size() <= 100
+        && data.lastLoginAt is timestamp
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
+    }
+
+    function isValidLoginCountTransition() {
+      return (
+        !existing().keys().hasAll(['loginCount'])
+        && incoming().loginCount == 1
+        && incoming().lastLoginAt == request.time
+      ) || (
+        existing().keys().hasAll(['loginCount'])
+        && existing().loginCount is int
+        && (
+          (
+            incoming().loginCount == existing().loginCount
+            && existing().keys().hasAll(['lastLoginAt'])
+            && incoming().lastLoginAt == existing().lastLoginAt
+          ) || (
+            incoming().loginCount == existing().loginCount + 1
+            && incoming().lastLoginAt == request.time
+          )
+        )
+      );
+    }
+
+    function isValidLoginEvent(data, userId) {
+      return data.keys().hasAll(['userId', 'email', 'provider', 'loginNumber', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'email', 'provider', 'loginNumber', 'createdAt'])
+        && data.userId is string
+        && data.userId.size() >= 1
+        && data.userId.size() <= 128
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && data.provider is string
+        && data.provider.size() >= 1
+        && data.provider.size() <= 50
+        && data.loginNumber is int
+        && data.loginNumber >= 1
+        && data.loginNumber <= 1000000
+        && data.createdAt is timestamp;
     }
 
     function isValidRecentSearch(data, userId) {
@@ -77,17 +149,49 @@ service cloud.firestore {
       allow create: if isValidId(userId)
         && isOwner(userId)
         && isValidUserProfile(incoming(), userId)
+        && incoming().loginCount == 1
+        && incoming().lastLoginAt == request.time
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(userId)
         && isOwner(userId)
         && isValidUserProfile(incoming(), userId)
-        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredLanguage', 'updatedAt'])
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'preferredLanguage',
+          'loginCount',
+          'reloginCount',
+          'lastSignInTime',
+          'lastLoginAt',
+          'updatedAt'
+        ])
+        && isValidLoginCountTransition()
         && incoming().uid == existing().uid
         && incoming().email == existing().email
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time;
       allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /loginHistory/{loginId} {
+        allow get: if isValidId(userId)
+          && isValidId(loginId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.userId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(loginId)
+          && isOwner(userId)
+          && isValidLoginEvent(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if false;
+        allow delete: if isValidId(userId)
+          && isValidId(loginId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+      }
 
       match /recentSearches/{searchId} {
         allow get: if isValidId(userId)

@@ -36,6 +36,7 @@ export interface TranslationStrings {
   identifyingPhotoLabel: string;
   cameraPermissionDenied: string;
   iframeCameraBlockedNote: string;
+  serverRequiredPhotoNote: string;
   permissionBannerTitle: string;
   permissionBannerDesc: string;
   permissionAllowButton: string;
@@ -78,10 +79,12 @@ export interface TranslationStrings {
   emptyTitle: string;
   emptyDesc: string;
   footerNote: string;
+  authBadge: string;
   authSubtitle: string;
   signInTab: string;
   signUpTab: string;
   continueWithGoogle: string;
+  orShort: string;
   orEmailDivider: string;
   fullNameLabel: string;
   fullNamePlaceholder: string;
@@ -116,6 +119,20 @@ export interface TranslationStrings {
   menuButtonLabel: string;
   lightModeLabel: string;
   darkModeLabel: string;
+  verifiedMrpAccess: string;
+  loginCountLabel: string;
+  drawerFooterTagline: string;
+  noMatchErrorText: string;
+  childrenAgeLabel: string;
+  adultsAgeLabel: string;
+  seniorsAgeLabel: string;
+  childrenDosageFallback: string;
+  adultsDosageRxFallback: string;
+  adultsDosageOtcFallback: string;
+  seniorsDosageFallback: string;
+  safetyNoteFallback: string;
+  whyToTakeFallbackNote: string;
+  descriptionFallbackNote: string;
 }
 
 const en: TranslationStrings = {
@@ -136,6 +153,8 @@ const en: TranslationStrings = {
     'Live camera viewfinder is blocked by browser or embedded frame settings. You can open your device camera directly, choose a photo from Media, or open in a new tab.',
   iframeCameraBlockedNote:
     'This embedded preview window restricts live webcam streaming. Use Open Device Camera or Choose Media below, or open in a new tab.',
+  serverRequiredPhotoNote:
+    'Photo recognition requires the live Savora backend server. Please type the medicine name in the search bar.',
   permissionBannerTitle: 'Allow Camera & Media Access',
   permissionBannerDesc:
     'Enable camera and media access to scan medicine strips or select saved photos for instant price checks.',
@@ -189,10 +208,12 @@ const en: TranslationStrings = {
   emptyTitle: 'Search any medicine to verify its real price',
   emptyDesc: 'Enter any medicine name above to see its single verified All-India MRP and protect yourself from overcharging.',
   footerNote: 'Savora is an independent price-verification platform for patient awareness only. Always check the printed MRP on the strip or bottle.',
+  authBadge: 'Pan-India Official MRP Verification',
   authSubtitle: 'Sign in or create a free account to verify official Pan-India medicine prices.',
   signInTab: 'Sign In',
   signUpTab: 'Sign Up',
   continueWithGoogle: 'Continue with Google',
+  orShort: 'or',
   orEmailDivider: 'or continue with email',
   fullNameLabel: 'Full Name',
   fullNamePlaceholder: 'Enter your name',
@@ -228,6 +249,25 @@ const en: TranslationStrings = {
   menuButtonLabel: 'Menu',
   lightModeLabel: 'Light Theme',
   darkModeLabel: 'Dark Theme',
+  verifiedMrpAccess: 'Verified MRP Access',
+  loginCountLabel: 'Logins',
+  drawerFooterTagline: 'Savora · Pan-India MRP Verification',
+  noMatchErrorText: 'No match found in the 285-medicine catalogue for "{query}". Please check the spelling.',
+  childrenAgeLabel: 'Children (Under 12 years)',
+  adultsAgeLabel: 'Teens & Adults (12–64 years)',
+  seniorsAgeLabel: 'Senior Citizens (65+ years)',
+  childrenDosageFallback:
+    'Consult a pediatrician for weight-based dosing; adult-strength tablets or capsules are generally not intended for young children unless prescribed.',
+  adultsDosageRxFallback: 'Take strictly in the dose and duration prescribed by a licensed physician.',
+  adultsDosageOtcFallback: 'Follow the standard printed pack instructions and do not exceed the recommended daily limit.',
+  seniorsDosageFallback:
+    'Use under medical guidance, particularly if there is a history of kidney, liver, or cardiovascular conditions.',
+  safetyNoteFallback:
+    'Do not exceed the recommended dose or duration. Consult a registered doctor before use if pregnant, breastfeeding, or taking other medicines.',
+  whyToTakeFallbackNote:
+    '{name} ({composition}) is used for clinical indications associated with its active formulation in {category}. Confirm exact therapeutic suitability with a licensed doctor or pharmacist.',
+  descriptionFallbackNote:
+    '{name} is supplied as {dosageForm} ({packSize}) under {system} medicine standards. Follow printed pack instructions and take doses at regular intervals.',
 };
 
 const hi: TranslationStrings = {
@@ -237,12 +277,20 @@ const hi: TranslationStrings = {
   cameraModalTitle: 'दवा का फोटो स्कैन करें',
   cameraModalSubtitle: 'कीमत देखने के लिए फोटो खींचें या मीडिया से चुनें',
   capturePhotoButton: 'फोटो खींचें व कीमत देखें',
+  takePhotoFallbackButton: 'डिवाइस कैमरा खोलें',
+  enableLiveCameraButton: 'लाइव कैमरा फिर से चालू करें',
+  waitingCameraLabel: 'कैमरा शुरू हो रहा है... पूछे जाने पर अनुमति दें।',
+  openNewTabCameraLabel: 'लाइव कैमरे के लिए नए टैब में खोलें',
   uploadMediaButton: 'मीडिया चुनें',
   switchCameraButton: 'कैमरा बदलें',
   retakePhotoButton: 'दोबारा फोटो लें',
   identifyingPhotoLabel: 'फोटो से दवा का नाम पढ़ा जा रहा है...',
   cameraPermissionDenied:
     'कैमरा अनुमति उपलब्ध नहीं है या बंद है। ब्राउज़र सेटिंग में कैमरा चालू करें या नीचे मीडिया से फोटो चुनें।',
+  iframeCameraBlockedNote:
+    'यह एम्बेडेड विंडो लाइव कैमरा स्ट्रीमिंग को सीमित करती है। नीचे डिवाइस कैमरा या मीडिया का उपयोग करें, या नए टैब में खोलें।',
+  serverRequiredPhotoNote:
+    'फोटो पहचान के लिए लाइव Savora सर्वर आवश्यक है। कृपया सर्च बार में दवा का नाम लिखें।',
   permissionBannerTitle: 'कैमरा और मीडिया एक्सेस की अनुमति दें',
   permissionBannerDesc:
     'दवा के पैक स्कैन करने या गैलरी से फोटो चुनकर तुरंत कीमत जाँचने के लिए कैमरा व मीडिया की अनुमति दें।',
@@ -296,10 +344,12 @@ const hi: TranslationStrings = {
   emptyTitle: 'असली कीमत जानने के लिए कोई भी दवा खोजें',
   emptyDesc: 'अधिक कीमत वसूली से बचने के लिए ऊपर दवा का नाम लिखें और पूरे भारत की सत्यापित MRP देखें।',
   footerNote: 'Savora केवल जागरूकता के लिए एक स्वतंत्र मूल्य-सत्यापन मंच है। पैक पर छपी MRP हमेशा जांचें।',
+  authBadge: 'अखिल भारतीय आधिकारिक MRP सत्यापन',
   authSubtitle: 'अखिल भारतीय दवा कीमतें सत्यापित करने के लिए साइन इन करें या नया खाता बनाएं।',
   signInTab: 'साइन इन',
   signUpTab: 'साइन अप',
   continueWithGoogle: 'Google से जारी रखें',
+  orShort: 'या',
   orEmailDivider: 'या ईमेल से जारी रखें',
   fullNameLabel: 'पूरा नाम',
   fullNamePlaceholder: 'अपना नाम लिखें',
@@ -308,7 +358,7 @@ const hi: TranslationStrings = {
   passwordLabel: 'पासवर्ड',
   passwordPlaceholder: 'कम से कम 6 अक्षर',
   signInSubmit: 'Savora में साइन इन करें',
-  signUpSubmit: 'नया खाता बनाएं',
+  signUpSubmit: 'खाता बनाएं',
   signingInLabel: 'साइन इन हो रहा है...',
   signingUpLabel: 'खाता बन रहा है...',
   signOutButton: 'साइन आउट',
@@ -335,6 +385,25 @@ const hi: TranslationStrings = {
   menuButtonLabel: 'मेनू',
   lightModeLabel: 'लाइट थीम',
   darkModeLabel: 'डार्क थीम',
+  verifiedMrpAccess: 'सत्यापित MRP एक्सेस',
+  loginCountLabel: 'लॉगिन',
+  drawerFooterTagline: 'Savora · अखिल भारतीय MRP सत्यापन',
+  noMatchErrorText: '285-दवा कैटलॉग में "{query}" के लिए कोई मिलान नहीं मिला। कृपया वर्तनी जांचें।',
+  childrenAgeLabel: 'बच्चे (12 वर्ष से कम)',
+  adultsAgeLabel: 'किशोर और वयस्क (12–64 वर्ष)',
+  seniorsAgeLabel: 'वरिष्ठ नागरिक (65+ वर्ष)',
+  childrenDosageFallback:
+    'वजन के अनुसार खुराक के लिए बाल रोग विशेषज्ञ से सलाह लें; वयस्क-क्षमता की गोलियाँ आमतौर पर बिना डॉक्टर की सलाह के छोटे बच्चों के लिए नहीं होती हैं।',
+  adultsDosageRxFallback: 'लाइसेंस प्राप्त डॉक्टर द्वारा बताई गई खुराक और अवधि में ही लें।',
+  adultsDosageOtcFallback: 'पैक पर छपे मानक निर्देशों का पालन करें और दैनिक सीमा से अधिक न लें।',
+  seniorsDosageFallback:
+    'चिकित्सकीय देखरेख में उपयोग करें, विशेषकर यदि गुर्दे, लिवर या हृदय से संबंधित कोई समस्या हो।',
+  safetyNoteFallback:
+    'निर्धारित खुराक या अवधि से अधिक न लें। गर्भवती, स्तनपान कराने वाली महिलाएँ या अन्य दवाएं लेने वाले मरीज डॉक्टर से सलाह लें।',
+  whyToTakeFallbackNote:
+    '{name} ({composition}) का उपयोग {category} श्रेणी के अंतर्गत इसके सक्रिय तत्व के चिकित्सकीय उपचार के लिए किया जाता है। सटीक उपयोग के लिए डॉक्टर या फार्मासिस्ट से पुष्टि करें।',
+  descriptionFallbackNote:
+    '{name}, {system} मानकों के तहत {dosageForm} ({packSize}) के रूप में उपलब्ध है। पैक पर दिए निर्देशों का पालन करें और नियमित अंतराल पर खुराक लें।',
 };
 
 const bn: TranslationStrings = {
@@ -344,10 +413,23 @@ const bn: TranslationStrings = {
   cameraModalTitle: 'ওষুধের ছবি স্ক্যান করুন',
   cameraModalSubtitle: 'দাম দেখতে ছবি তুলুন বা মিডিয়া থেকে বেছে নিন',
   capturePhotoButton: 'ছবি তুলুন ও দাম দেখুন',
+  takePhotoFallbackButton: 'ডিভাইস ক্যামেরা খুলুন',
+  enableLiveCameraButton: 'লাইভ ক্যামেরা আবার চালু করুন',
+  waitingCameraLabel: 'ক্যামেরা চালু হচ্ছে... অনুমতি চাইলে অনুমোদন দিন।',
+  openNewTabCameraLabel: 'লাইভ ক্যামেরার জন্য নতুন ট্যাবে খুলুন',
   uploadMediaButton: 'মিডিয়া বেছে নিন',
+  switchCameraButton: 'ক্যামেরা বদলান',
   retakePhotoButton: 'আবার ছবি তুলুন',
   identifyingPhotoLabel: 'ছবি থেকে ওষুধের নাম পড়া হচ্ছে...',
+  cameraPermissionDenied:
+    'লাইভ ক্যামেরা ব্রাউজার বা ফ্রেম সেটিংস দ্বারা বন্ধ আছে। নিচে ডিভাইস ক্যামেরা বা মিডিয়া ব্যবহার করুন বা নতুন ট্যাবে খুলুন।',
+  iframeCameraBlockedNote:
+    'এই প্রিভিউ উইন্ডোতে লাইভ ক্যামেরা সীমাবদ্ধ। নিচে ডিভাইস ক্যামেরা বা মিডিয়া ব্যবহার করুন, অথবা নতুন ট্যাবে খুলুন।',
+  serverRequiredPhotoNote:
+    'ছবি শনাক্তকরণের জন্য সম্পূর্ণ Savora সার্ভার প্রয়োজন। অনুগ্রহ করে সার্চ বারে ওষুধের নাম লিখুন।',
   permissionBannerTitle: 'ক্যামেরা ও মিডিয়ার অনুমতি দিন',
+  permissionBannerDesc:
+    'তাৎক্ষণিক দাম যাচাইয়ের জন্য ওষুধের পাতা স্ক্যান করতে বা গ্যালারি থেকে ছবি বাছতে অনুমতি দিন।',
   permissionAllowButton: 'অনুমতি দিন',
   permissionLaterButton: 'এখন নয়',
   heroTitle: 'কেনার আগে যেকোনো ওষুধের আসল দাম জানুন।',
@@ -398,6 +480,66 @@ const bn: TranslationStrings = {
   emptyTitle: 'আসল দাম যাচাই করতে যেকোনো ওষুধ খুঁজুন',
   emptyDesc: 'সমগ্র ভারতের একক যাচাইকৃত MRP দেখতে উপরে যেকোনো ওষুধের নাম লিখুন।',
   footerNote: 'Savora শুধুমাত্র রোগীদের সচেতনতার জন্য একটি স্বাধীন মূল্য-যাচাই মাধ্যম। প্যাকে ছাপা MRP সবসময় দেখুন।',
+  authBadge: 'সর্বভারতীয় সরকারি MRP যাচাইকরণ',
+  authSubtitle: 'সরকারি সর্বভারতীয় ওষুধের দাম যাচাই করতে সাইন ইন করুন বা অ্যাকাউন্ট তৈরি করুন।',
+  signInTab: 'সাইন ইন',
+  signUpTab: 'সাইন আপ',
+  continueWithGoogle: 'Google দিয়ে চালিয়ে যান',
+  orShort: 'অথবা',
+  orEmailDivider: 'অথবা ইমেইল দিয়ে চালিয়ে যান',
+  fullNameLabel: 'পুরো নাম',
+  fullNamePlaceholder: 'আপনার নাম লিখুন',
+  emailLabel: 'ইমেইল ঠিকানা',
+  emailPlaceholder: 'you@example.com',
+  passwordLabel: 'পাসওয়ার্ড',
+  passwordPlaceholder: 'কমপক্ষে ৬ অক্ষর',
+  signInSubmit: 'Savora-তে সাইন ইন করুন',
+  signUpSubmit: 'অ্যাকাউন্ট তৈরি করুন',
+  signingInLabel: 'সাইন ইন হচ্ছে...',
+  signingUpLabel: 'অ্যাকাউন্ট তৈরি হচ্ছে...',
+  signOutButton: 'সাইন আউট',
+  emailNotVerifiedBanner:
+    'আপনার অনুসন্ধান ইতিহাস সংরক্ষণ করতে ইমেইল যাচাই করুন। আপনি এখনও ওষুধের দাম দেখতে পারবেন।',
+  resendVerificationButton: 'যাচাইকরণ ইমেইল আবার পাঠান',
+  refreshVerificationButton: 'আমি যাচাই করেছি',
+  verificationSentNote: 'যাচাইকরণ ইমেইল পাঠানো হয়েছে। আপনার ইনবক্স বা স্প্যাম ফোল্ডার দেখুন।',
+  recentChecksTitle: 'আপনার সাম্প্রতিক দাম যাচাই',
+  viewRecordButton: 'সম্পূর্ণ ক্যাটালগ রেকর্ড',
+  hideRecordButton: 'ক্যাটালগ রেকর্ড লুকান',
+  catalogRecordTitle: 'যাচাইকৃত পণ্য ক্যাটালগ রেকর্ড',
+  productIdLabel: 'পণ্য আইডি',
+  genericNameLabel: 'জেনেরিক নাম',
+  brandNameLabel: 'ব্র্যান্ড নাম',
+  medicineSystemLabel: 'চিকিৎসা পদ্ধতি',
+  dosageFormLabel: 'ডোজের ধরন',
+  strengthLabel: 'মাত্রা / শক্তি',
+  regulatoryLabel: 'নিয়ন্ত্রক শ্রেণি',
+  barcodeLabel: 'বারকোড / GTIN',
+  availabilityLabel: 'প্রাপ্যতা',
+  priceComparisonLabel: 'মূল্য যাচাই সারসংক্ষেপ',
+  lastUpdatedLabel: 'সর্বশেষ হালনাগাদ',
+  menuButtonLabel: 'মেনু',
+  lightModeLabel: 'লাইট থিম',
+  darkModeLabel: 'ডার্ক থিম',
+  verifiedMrpAccess: 'যাচাইকৃত MRP অ্যাক্সেস',
+  loginCountLabel: 'লগইন',
+  drawerFooterTagline: 'Savora · সর্বভারতীয় MRP যাচাইকরণ',
+  noMatchErrorText: '২৮৫টি ওষুধের তালিকায় "{query}"-এর কোনো মিল পাওয়া যায়নি। বানান পরীক্ষা করুন।',
+  childrenAgeLabel: 'শিশু (১২ বছরের কম)',
+  adultsAgeLabel: 'কিশোর ও প্রাপ্তবয়স্ক (১২–৬৪ বছর)',
+  seniorsAgeLabel: 'প্রবীণ নাগরিক (৬৫+ বছর)',
+  childrenDosageFallback:
+    'ওজন অনুযায়ী ডোজের জন্য শিশু বিশেষজ্ঞের পরামর্শ নিন; প্রাপ্তবয়স্ক মাত্রার ট্যাবলেট সাধারণত শিশুদের জন্য নয়।',
+  adultsDosageRxFallback: 'লাইসেন্সপ্রাপ্ত চিকিৎসকের নির্দেশিত ডোজ ও সময়কাল অনুযায়ী গ্রহণ করুন।',
+  adultsDosageOtcFallback: 'প্যাকে ছাপা নির্দেশাবলি অনুসরণ করুন এবং দৈনিক সীমা অতিক্রম করবেন না।',
+  seniorsDosageFallback:
+    'চিকিৎসকের পরামর্শে ব্যবহার করুন, বিশেষত কিডনি, লিভার বা হৃদরোগের ইতিহাস থাকলে।',
+  safetyNoteFallback:
+    'নির্ধারিত ডোজের বেশি খাবেন না। গর্ভাবস্থা, স্তন্যদান বা অন্য ওষুধ চললে ডাক্তারের পরামর্শ নিন।',
+  whyToTakeFallbackNote:
+    '{name} ({composition}) {category}-এর সক্রিয় উপাদানের চিকিৎসা নির্দেশনায় ব্যবহৃত হয়। সঠিক ব্যবহারের জন্য চিকিৎসক বা ফার্মাসিস্টের পরামর্শ নিন।',
+  descriptionFallbackNote:
+    '{name} {system} মানদণ্ডে {dosageForm} ({packSize}) হিসেবে সরবরাহ করা হয়। প্যাকে লেখা নিয়ম মেনে নির্দিষ্ট বিরতিতে সেবন করুন।',
 };
 
 const te: TranslationStrings = {
@@ -407,10 +549,23 @@ const te: TranslationStrings = {
   cameraModalTitle: 'మందు ఫోటో స్కాన్ చేయండి',
   cameraModalSubtitle: 'ధర చూడటానికి ఫోటో తీయండి లేదా మీడియా నుండి ఎంచుకోండి',
   capturePhotoButton: 'ఫోటో తీసి ధర చూడండి',
+  takePhotoFallbackButton: 'డివైస్ కెమెరా తెరవండి',
+  enableLiveCameraButton: 'లైవ్ కెమెరా మళ్ళీ ప్రయత్నించండి',
+  waitingCameraLabel: 'కెమెరా ప్రారంభమవుతోంది... అడిగితే అనుమతి ఇవ్వండి.',
+  openNewTabCameraLabel: 'లైవ్ కెమెరా కోసం కొత్త ట్యాబ్‌లో తెరవండి',
   uploadMediaButton: 'మీడియా ఎంచుకోండి',
+  switchCameraButton: 'కెమెరా మార్చండి',
   retakePhotoButton: 'మళ్ళీ తీయండి',
   identifyingPhotoLabel: 'ఫోటో నుండి మందు పేరు చదువుతోంది...',
+  cameraPermissionDenied:
+    'లైవ్ కెమెరా అనుమతి నిలిపివేయబడింది. కింద ఉన్న డివైస్ కెమెరా లేదా మీడియాను ఉపయోగించండి లేదా కొత్త ట్యాబ్‌లో తెరవండి.',
+  iframeCameraBlockedNote:
+    'ఈ ప్రివ్యూ విండోలో లైవ్ కెమెరా పరిమితం చేయబడింది. డివైస్ కెమెరా లేదా మీడియాను ఎంచుకోండి.',
+  serverRequiredPhotoNote:
+    'ఫోటో గుర్తింపుకు పూర్తి Savora సర్వర్ అవసరం. దయచేసి సెర్చ్ బార్‌లో మందు పేరు టైప్ చేయండి.',
   permissionBannerTitle: 'కెమెరా & మీడియా అనుమతి ఇవ్వండి',
+  permissionBannerDesc:
+    'మందు స్ట్రిప్స్ స్కాన్ చేయడానికి లేదా గ్యాలరీ ఫోటోలతో వెంటనే ధర తెలుసుకోవడానికి అనుమతి ఇవ్వండి.',
   permissionAllowButton: 'అనుమతించు',
   permissionLaterButton: 'ఇప్పుడు కాదు',
   heroTitle: 'కొనే ముందు ఏ మందు అసలు ధరనైనా తెలుసుకోండి.',
@@ -461,6 +616,66 @@ const te: TranslationStrings = {
   emptyTitle: 'అసలు ధరను తెలుసుకోవడానికి ఏదైనా మందును వెతకండి',
   emptyDesc: 'భారతదేశం అంతటా ఉన్న ఒకే ధృవీకరించిన MRPని చూడటానికి పైన మందు పేరును నమోదు చేయండి.',
   footerNote: 'Savora రోగుల అవగాహన కోసం మాత్రమే రూపొందించిన స్వతంత్ర ధర తనిఖీ వేదిక.',
+  authBadge: 'అఖిల భారత అధికారిక MRP ధృవీకరణ',
+  authSubtitle: 'అధికారిక అఖిల భారత మందుల ధరలను తనిఖీ చేయడానికి సైన్ ఇన్ చేయండి లేదా ఖాతా సృష్టించండి.',
+  signInTab: 'సైన్ ఇన్',
+  signUpTab: 'సైన్ అప్',
+  continueWithGoogle: 'Google తో కొనసాగండి',
+  orShort: 'లేదా',
+  orEmailDivider: 'లేదా ఇమెయిల్‌తో కొనసాగండి',
+  fullNameLabel: 'పూర్తి పేరు',
+  fullNamePlaceholder: 'మీ పేరు నమోదు చేయండి',
+  emailLabel: 'ఇమెయిల్ చిరునామా',
+  emailPlaceholder: 'you@example.com',
+  passwordLabel: 'పాస్‌వర్డ్',
+  passwordPlaceholder: 'కనీసం 6 అక్షరాలు',
+  signInSubmit: 'Savora లో సైన్ ఇన్ చేయండి',
+  signUpSubmit: 'ఖాతా సృష్టించండి',
+  signingInLabel: 'సైన్ ఇన్ అవుతోంది...',
+  signingUpLabel: 'ఖాతా సృష్టించబడుతోంది...',
+  signOutButton: 'సైన్ అవుట్',
+  emailNotVerifiedBanner:
+    'మీ సెర్చ్ చరిత్రను సేవ్ చేయడానికి ఇమెయిల్‌ను ధృవీకరించండి. మీరు ఇప్పటికీ మందుల ధరలను చూడవచ్చు.',
+  resendVerificationButton: 'ధృవీకరణ ఇమెయిల్ మళ్ళీ పంపండి',
+  refreshVerificationButton: 'నేను ధృవీకరించాను',
+  verificationSentNote: 'ధృవీకరణ ఇమెయిల్ పంపబడింది. మీ ఇన్‌బాక్స్ లేదా స్పామ్ చూడండి.',
+  recentChecksTitle: 'మీ ఇటీవలి ధర తనిఖీలు',
+  viewRecordButton: 'పూర్తి కేటలాగ్ వివరాలు',
+  hideRecordButton: 'కేటలాగ్ వివరాలు దాచండి',
+  catalogRecordTitle: 'ధృవీకరించబడిన ఉత్పత్తి కేటలాగ్ రికార్డు',
+  productIdLabel: 'ఉత్పత్తి ID',
+  genericNameLabel: 'జెనరిక్ పేరు',
+  brandNameLabel: 'బ్రాండ్ పేరు',
+  medicineSystemLabel: 'వైద్య విధానం',
+  dosageFormLabel: 'మోతాదు రూపం',
+  strengthLabel: 'బలం (స్ట్రెంత్)',
+  regulatoryLabel: 'నియంత్రణ వర్గం',
+  barcodeLabel: 'బార్‌కోడ్ / GTIN',
+  availabilityLabel: 'లభ్యత',
+  priceComparisonLabel: 'ధర ధృవీకరణ సారాంశం',
+  lastUpdatedLabel: 'చివరిగా నవీకరించబడింది',
+  menuButtonLabel: 'మెనూ',
+  lightModeLabel: 'లైట్ థీమ్',
+  darkModeLabel: 'డార్క్ థీమ్',
+  verifiedMrpAccess: 'ధృవీకరించిన MRP యాక్సెస్',
+  loginCountLabel: 'లాగిన్‌లు',
+  drawerFooterTagline: 'Savora · అఖిల భారత MRP ధృవీకరణ',
+  noMatchErrorText: '285-మందుల కేటలాగ్‌లో "{query}" కోసం సరిపోలిక కనుగొనబడలేదు. దయచేసి స్పెల్లింగ్ తనిఖీ చేయండి.',
+  childrenAgeLabel: 'పిల్లలు (12 సంవత్సరాల లోపు)',
+  adultsAgeLabel: 'యువకులు & పెద్దలు (12–64 సంవత్సరాలు)',
+  seniorsAgeLabel: 'సీనియర్ సిటిజన్లు (65+ సంవత్సరాలు)',
+  childrenDosageFallback:
+    'బరువు ఆధారిత మోతాదు కోసం పిల్లల వైద్యుడిని సంప్రదించండి; పెద్దల టాబ్లెట్లు చిన్న పిల్లలకు సిఫార్సు చేయబడవు.',
+  adultsDosageRxFallback: 'లైసెన్స్ పొందిన వైద్యుడు సూచించిన మోతాదు మరియు కాలవ్యవధి ప్రకారం మాత్రమే తీసుకోండి.',
+  adultsDosageOtcFallback: 'ప్యాక్‌పై ముద్రించిన సూచనలను పాటించండి మరియు రోజువారీ పరిమితిని మించవద్దు.',
+  seniorsDosageFallback:
+    'కిడ్నీ, కాలేయం లేదా గుండె సమస్యలు ఉంటే వైద్యుల పర్యవేక్షణలో ఉపయోగించండి.',
+  safetyNoteFallback:
+    'సిఫార్సు చేసిన మోతాదుకు మించి తీసుకోవద్దు. గర్భిణీలు లేదా ఇతర మందులు వాడుతున్నవారు వైద్యుడిని సంప్రదించండి.',
+  whyToTakeFallbackNote:
+    '{name} ({composition}) {category} విభాగంలో దాని క్రియాశీల ఫార్ములేషన్‌కు సంబంధించిన చికిత్సల కోసం ఉపయోగించబడుతుంది. ఖచ్చితమైన వినియోగం కోసం వైద్యుడిని అడగండి.',
+  descriptionFallbackNote:
+    '{name} {system} ప్రమాణాల ప్రకారం {dosageForm} ({packSize}) రూపంలో లభిస్తుంది. ప్యాక్ సూచనలను అనుసరించండి.',
 };
 
 const mr: TranslationStrings = {
@@ -470,10 +685,23 @@ const mr: TranslationStrings = {
   cameraModalTitle: 'औषधाचा फोटो स्कॅन करा',
   cameraModalSubtitle: 'किंमत तपासण्यासाठी फोटो काढा किंवा मीडियामधून निवडा',
   capturePhotoButton: 'फोटो काढा व किंमत पहा',
+  takePhotoFallbackButton: 'डिव्हाइस कॅमेरा उघडा',
+  enableLiveCameraButton: 'लाइव्ह कॅमेरा पुन्हा सुरू करा',
+  waitingCameraLabel: 'कॅमेरा सुरू होत आहे... विचारल्यास परवानगी द्या.',
+  openNewTabCameraLabel: 'लाइव्ह कॅमेऱ्यासाठी नवीन टॅबमध्ये उघडा',
   uploadMediaButton: 'मीडिया निवडा',
+  switchCameraButton: 'कॅमेरा बदला',
   retakePhotoButton: 'पुन्हा फोटो घ्या',
   identifyingPhotoLabel: 'फोटोमधून औषधाचे नाव वाचत आहे...',
+  cameraPermissionDenied:
+    'लाइव्ह कॅमेरा परवानगी उपलब्ध नाही किंवा अवरोधित आहे. खालील डिव्हाइस कॅमेरा किंवा मीडिया वापरा किंवा नवीन टॅबमध्ये उघडा.',
+  iframeCameraBlockedNote:
+    'या प्रीव्ह्यू विंडोमध्ये लाइव्ह कॅमेरा मर्यादित आहे. खाली डिव्हाइस कॅमेरा किंवा मीडिया निवडा.',
+  serverRequiredPhotoNote:
+    'फोटो ओळखण्यासाठी पूर्ण Savora सर्व्हर आवश्यक आहे. कृपया सर्च बारमध्ये औषधाचे नाव टाइप करा.',
   permissionBannerTitle: 'कॅमेरा आणि मीडिया प्रवेशास परवानगी द्या',
+  permissionBannerDesc:
+    'औषधांची पाने स्कॅन करण्यासाठी किंवा गॅलरीतून फोटो निवडून त्वरित किंमत तपासण्यासाठी परवानगी द्या.',
   permissionAllowButton: 'परवानगी द्या',
   permissionLaterButton: 'आत्ता नाही',
   heroTitle: 'खरेदी करण्यापूर्वी कोणत्याही औषधाची खरी किंमत जाणून घ्या.',
@@ -524,6 +752,66 @@ const mr: TranslationStrings = {
   emptyTitle: 'खरी किंमत तपासण्यासाठी कोणतेही औषध शोधा',
   emptyDesc: 'संपूर्ण भारतातील एकच पडताळलेली MRP पाहण्यासाठी वर औषधाचे नाव टाका.',
   footerNote: 'Savora हे केवळ रुग्ण जागरूकतेसाठी एक स्वतंत्र किंमत-तपासणी व्यासपीठ आहे.',
+  authBadge: 'अखिल भारतीय अधिकृत MRP पडताळणी',
+  authSubtitle: 'अखिल भारतीय औषधांच्या अधिकृत किमती तपासण्यासाठी साइन इन करा किंवा खाते तयार करा.',
+  signInTab: 'साइन इन',
+  signUpTab: 'साइन अप',
+  continueWithGoogle: 'Google सह सुरू ठेवा',
+  orShort: 'किंवा',
+  orEmailDivider: 'किंवा ईमेलसह सुरू ठेवा',
+  fullNameLabel: 'पूर्ण नाव',
+  fullNamePlaceholder: 'तुमचे नाव टाका',
+  emailLabel: 'ईमेल पत्ता',
+  emailPlaceholder: 'you@example.com',
+  passwordLabel: 'पासवर्ड',
+  passwordPlaceholder: 'किमान ६ अक्षरे',
+  signInSubmit: 'Savora मध्ये साइन इन करा',
+  signUpSubmit: 'खाते तयार करा',
+  signingInLabel: 'साइन इन होत आहे...',
+  signingUpLabel: 'खाते तयार होत आहे...',
+  signOutButton: 'साइन आउट',
+  emailNotVerifiedBanner:
+    'तुमचा शोध इतिहास जतन करण्यासाठी ईमेल पडताळून घ्या. तुम्ही आत्ताच औषधांच्या किमती तपासू शकता.',
+  resendVerificationButton: 'पडताळणी ईमेल पुन्हा पाठवा',
+  refreshVerificationButton: 'मी पडताळणी केली आहे',
+  verificationSentNote: 'पडताळणी ईमेल पाठवला आहे. तुमचा इनबॉक्स तपासा.',
+  recentChecksTitle: 'तुमच्या अलीकडील किंमत तपासण्या',
+  viewRecordButton: 'संपूर्ण कॅटलॉग नोंद',
+  hideRecordButton: 'कॅटलॉग नोंद लपवा',
+  catalogRecordTitle: 'पडताळलेली उत्पादन कॅटलॉग नोंद',
+  productIdLabel: 'उत्पादन आयडी',
+  genericNameLabel: 'जेनेरिक नाव',
+  brandNameLabel: 'ब्रँड नाव',
+  medicineSystemLabel: 'चिकित्सा पद्धत',
+  dosageFormLabel: 'डोस प्रकार',
+  strengthLabel: 'क्षमता / ताकद',
+  regulatoryLabel: 'नियामक वर्ग',
+  barcodeLabel: 'बारकोड / GTIN',
+  availabilityLabel: 'उपलब्धता',
+  priceComparisonLabel: 'किंमत पडताळणी सारांश',
+  lastUpdatedLabel: 'अंतिम अद्यतन',
+  menuButtonLabel: 'मेनू',
+  lightModeLabel: 'लाइट थीम',
+  darkModeLabel: 'डार्क थीम',
+  verifiedMrpAccess: 'पडताळलेला MRP प्रवेश',
+  loginCountLabel: 'लॉगिन',
+  drawerFooterTagline: 'Savora · अखिल भारतीय MRP पडताळणी',
+  noMatchErrorText: '२८५-औषधांच्या कॅटलॉगमध्ये "{query}" साठी कोणताही परिणाम सापडला नाही. कृपया स्पेलिंग तपासा.',
+  childrenAgeLabel: 'मुले (१२ वर्षांखालील)',
+  adultsAgeLabel: 'किशोर व प्रौढ (१२–६४ वर्षे)',
+  seniorsAgeLabel: 'ज्येष्ठ नागरिक (६५+ वर्षे)',
+  childrenDosageFallback:
+    'वजनानुसार डोससाठी बालरोगतज्ज्ञांचा सल्ला घ्या; प्रौढ क्षमतेच्या गोळ्या लहान मुलांसाठी नसतात.',
+  adultsDosageRxFallback: 'परवानाधारक डॉक्टरांनी सांगितलेल्या डोस आणि कालावधीतच घ्या.',
+  adultsDosageOtcFallback: 'पॅकवरील प्रमाणित सूचनांचे पालन करा आणि दैनंदिन मर्यादा ओलांडू नका.',
+  seniorsDosageFallback:
+    'किडनी, यकृत किंवा हृदयाचे आजार असल्यास वैद्यकीय मार्गदर्शनाखालीच वापरा.',
+  safetyNoteFallback:
+    'शिफारस केलेल्या मात्रेपेक्षा जास्त घेऊ नका. गर्भवती असल्यास किंवा इतर औषधे चालू असल्यास डॉक्टरांचा सल्ला घ्या.',
+  whyToTakeFallbackNote:
+    '{name} ({composition}) हे {category} श्रेणीतील सक्रिय घटकाशी संबंधित उपचारांसाठी वापरले जाते. अचूक सल्ल्यासाठी डॉक्टरांशी बोला.',
+  descriptionFallbackNote:
+    '{name} हे {system} मानकांनुसार {dosageForm} ({packSize}) स्वरूपात उपलब्ध आहे. पॅकवरील सूचनांनुसार डोस घ्या.',
 };
 
 const ta: TranslationStrings = {
@@ -533,10 +821,23 @@ const ta: TranslationStrings = {
   cameraModalTitle: 'மருந்து படத்தை ஸ்கேன் செய்க',
   cameraModalSubtitle: 'விலை அறிய படம் பிடிக்கவும் அல்லது மீடியாவிலிருந்து தேர்வு செய்யவும்',
   capturePhotoButton: 'படம் பிடித்து விலை பார்',
+  takePhotoFallbackButton: 'சாதன கேமராவைத் திற',
+  enableLiveCameraButton: 'நேரடி கேமராவை மீண்டும் முயற்சி',
+  waitingCameraLabel: 'கேமரா தொடங்குகிறது... கேட்கப்பட்டால் அனுமதி அளிக்கவும்.',
+  openNewTabCameraLabel: 'நேரடி கேமராவிற்கு புதிய தாவலில் திறக்கவும்',
   uploadMediaButton: 'மீடியா தேர்வு',
+  switchCameraButton: 'கேமராவை மாற்று',
   retakePhotoButton: 'மீண்டும் படம் எடு',
   identifyingPhotoLabel: 'படத்திலிருந்து மருந்தின் பெயரைப் படிக்கிறது...',
+  cameraPermissionDenied:
+    'நேரடி கேமரா அனுமதி முடக்கப்பட்டுள்ளது. கீழே உள்ள சாதன கேமரா அல்லது மீடியாவைப் பயன்படுத்தவும் அல்லது புதிய தாவலில் திறக்கவும்.',
+  iframeCameraBlockedNote:
+    'இந்த முன்னோட்ட சாளரத்தில் நேரடி கேமரா கட்டுப்படுத்தப்பட்டுள்ளது. கீழே சாதன கேமரா அல்லது மீடியாவைத் தேர்வு செய்யவும்.',
+  serverRequiredPhotoNote:
+    'புகைப்பட அடையாளத்திற்கு முழு Savora சர்வர் தேவை. தேடல் பெட்டியில் மருந்தின் பெயரைத் தட்டச்சு செய்யவும்.',
   permissionBannerTitle: 'கேமரா & மீடியா அனுமதியை வழங்கவும்',
+  permissionBannerDesc:
+    'மருந்து அட்டைகளை ஸ்கேன் செய்ய அல்லது சேமித்த படங்கள் மூலம் உடனடி விலை பார்க்க அனுமதி அளிக்கவும்.',
   permissionAllowButton: 'அனுமதி',
   permissionLaterButton: 'இப்போது வேண்டாம்',
   heroTitle: 'வாங்கும் முன் எந்த மருந்தின் உண்மை விலையையும் அறியுங்கள்.',
@@ -587,6 +888,66 @@ const ta: TranslationStrings = {
   emptyTitle: 'உண்மையான விலையை அறிய எந்த மருந்தையும் தேடுங்கள்',
   emptyDesc: 'இந்தியா முழுவதும் சரிபார்க்கப்பட்ட ஒரே MRP விலையைப் பார்க்க மேலே மருந்தின் பெயரை உள்ளிடவும்.',
   footerNote: 'Savora நோயாளி விழிப்புணர்வுக்கான ஒரு சுயாதீன விலை சரிபார்ப்பு தளம் மட்டுமே.',
+  authBadge: 'அகில இந்திய அதிகாரப்பூர்வ MRP சரிபார்ப்பு',
+  authSubtitle: 'அகில இந்திய மருந்து விலைகளைச் சரிபார்க்க உள்நுழையவும் அல்லது கணக்கை உருவாக்கவும்.',
+  signInTab: 'உள்நுழைக',
+  signUpTab: 'பதிவு செய்க',
+  continueWithGoogle: 'Google மூலம் தொடரவும்',
+  orShort: 'அல்லது',
+  orEmailDivider: 'அல்லது மின்னஞ்சல் மூலம் தொடரவும்',
+  fullNameLabel: 'முழு பெயர்',
+  fullNamePlaceholder: 'உங்கள் பெயரை உள்ளிடவும்',
+  emailLabel: 'மின்னஞ்சல் முகவரி',
+  emailPlaceholder: 'you@example.com',
+  passwordLabel: 'கடவுச்சொல்',
+  passwordPlaceholder: 'குறைந்தது 6 எழுத்துக்கள்',
+  signInSubmit: 'Savora-வில் உள்நுழைக',
+  signUpSubmit: 'கணக்கை உருவாக்கு',
+  signingInLabel: 'உள்நுழைகிறது...',
+  signingUpLabel: 'கணக்கு உருவாக்கப்படுகிறது...',
+  signOutButton: 'வெளியேறு',
+  emailNotVerifiedBanner:
+    'உங்கள் தேடல் வரலாற்றைச் சேமிக்க மின்னஞ்சலைச் சரிபார்க்கவும். இப்போதும் மருந்து விலைகளைப் பார்க்கலாம்.',
+  resendVerificationButton: 'சரிபார்ப்பு மின்னஞ்சலை மீண்டும் அனுப்பு',
+  refreshVerificationButton: 'நான் சரிபார்த்துவிட்டேன்',
+  verificationSentNote: 'சரிபார்ப்பு மின்னஞ்சல் அனுப்பப்பட்டது. உங்கள் இன்பாக்ஸைச் சரிபார்க்கவும்.',
+  recentChecksTitle: 'உங்கள் சமீபத்திய விலை சரிபார்ப்புகள்',
+  viewRecordButton: 'முழு பட்டியல் பதிவு',
+  hideRecordButton: 'பட்டியல் பதிவை மறை',
+  catalogRecordTitle: 'சரிபார்க்கப்பட்ட தயாரிப்பு பட்டியல் பதிவு',
+  productIdLabel: 'தயாரிப்பு ஐடி',
+  genericNameLabel: 'ஜெனரிக் பெயர்',
+  brandNameLabel: 'பிராண்ட் பெயர்',
+  medicineSystemLabel: 'மருத்துவ முறை',
+  dosageFormLabel: 'மருந்து வடிவம்',
+  strengthLabel: 'திறன் / அளவு',
+  regulatoryLabel: 'ஒழுங்குமுறை வகை',
+  barcodeLabel: 'பார்கோடு / GTIN',
+  availabilityLabel: 'கிடைக்கும் நிலை',
+  priceComparisonLabel: 'விலை சரிபார்ப்பு சுருக்கம்',
+  lastUpdatedLabel: 'கடைசியாக புதுப்பிக்கப்பட்டது',
+  menuButtonLabel: 'பட்டியல்',
+  lightModeLabel: 'ஒளி தீம்',
+  darkModeLabel: 'இருள் தீம்',
+  verifiedMrpAccess: 'சரிபார்க்கப்பட்ட MRP அணுகல்',
+  loginCountLabel: 'உள்நுழைவுகள்',
+  drawerFooterTagline: 'Savora · அகில இந்திய MRP சரிபார்ப்பு',
+  noMatchErrorText: '285-மருந்து பட்டியலில் "{query}" க்கான பொருத்தம் இல்லை. எழுத்துப்பிழையைச் சரிபார்க்கவும்.',
+  childrenAgeLabel: 'குழந்தைகள் (12 வயதுக்கு கீழ்)',
+  adultsAgeLabel: 'இளையோர் & பெரியவர்கள் (12–64 வயது)',
+  seniorsAgeLabel: 'மூத்த குடிமக்கள் (65+ வயது)',
+  childrenDosageFallback:
+    'எடை அடிப்படையிலான அளவுக்கு குழந்தைகள் மருத்துவரை அணுகவும்; பெரியவர்களுக்கான மாத்திரைகள் குழந்தைகளுக்கு அல்ல.',
+  adultsDosageRxFallback: 'அங்கீகரிக்கப்பட்ட மருத்துவர் பரிந்துரைத்த அளவு மற்றும் கால அளவில் மட்டும் எடுத்துக்கொள்ளவும்.',
+  adultsDosageOtcFallback: 'பேக்கில் அச்சிடப்பட்ட வழிமுறைகளைப் பின்பற்றி தினசரி அளவை மீற வேண்டாம்.',
+  seniorsDosageFallback:
+    'சிறுநீரகம், கல்லீரல் அல்லது இதய பிரச்சினைகள் இருந்தால் மருத்துவ ஆலோசனையுடன் பயன்படுத்தவும்.',
+  safetyNoteFallback:
+    'பரிந்துரைக்கப்பட்ட அளவை மீற வேண்டாம். கர்ப்பிணிகள் அல்லது பிற மருந்துகள் எடுப்பவர்கள் மருத்துவரை அணுகவும்.',
+  whyToTakeFallbackNote:
+    '{name} ({composition}) {category} பிரிவில் அதன் செயலில் உள்ள மருந்துக்குரிய சிகிச்சைக்கு பயன்படுத்தப்படுகிறது. மருத்துவரிடம் உறுதிப்படுத்தவும்.',
+  descriptionFallbackNote:
+    '{name} {system} தரத்தில் {dosageForm} ({packSize}) ஆக கிடைக்கிறது. பேக் வழிமுறைகளைப் பின்பற்றவும்.',
 };
 
 const gu: TranslationStrings = {
@@ -596,10 +957,23 @@ const gu: TranslationStrings = {
   cameraModalTitle: 'દવાનો ફોટો સ્કેન કરો',
   cameraModalSubtitle: 'ભાવ જોવા માટે ફોટો પાડો અથવા મીડિયામાંથી પસંદ કરો',
   capturePhotoButton: 'ફોટો પાડો અને ભાવ જુઓ',
+  takePhotoFallbackButton: 'ડિવાઇસ કેમેરા ખોલો',
+  enableLiveCameraButton: 'લાઇવ કેમેરા ફરી ચાલુ કરો',
+  waitingCameraLabel: 'કેમેરા શરૂ થાય છે... પૂછવામાં આવે તો મંજૂરી આપો.',
+  openNewTabCameraLabel: 'લાઇવ કેમેરા માટે નવા ટૅબમાં ખોલો',
   uploadMediaButton: 'મીડિયા પસંદ કરો',
+  switchCameraButton: 'કેમેરા બદલો',
   retakePhotoButton: 'ફરીથી ફોટો પાડો',
   identifyingPhotoLabel: 'ફોટોમાંથી દવાનું નામ વાંચવામાં આવે છે...',
+  cameraPermissionDenied:
+    'લાઇવ કેમેરા મંજૂરી બંધ છે. નીચે ડિવાઇસ કેમેરા અથવા મીડિયાનો ઉપયોગ કરો અથવા નવા ટૅબમાં ખોલો.',
+  iframeCameraBlockedNote:
+    'આ પ્રીવ્યૂ વિન્ડોમાં લાઇવ કેમેરા મર્યાદિત છે. નીચે ડિવાઇસ કેમેરા અથવા મીડિયા પસંદ કરો.',
+  serverRequiredPhotoNote:
+    'ફોટો ઓળખ માટે પૂર્ણ Savora સર્વર જરૂરી છે. કૃપા કરીને સર્ચ બારમાં દવાનું નામ લખો.',
   permissionBannerTitle: 'કેમેરા અને મીડિયા એક્સેસની મંજૂરી આપો',
+  permissionBannerDesc:
+    'દવાના પેક સ્કેન કરવા અથવા સેવ કરેલા ફોટોમાંથી તરત ભાવ જોવા માટે મંજૂરી આપો.',
   permissionAllowButton: 'મંજૂરી આપો',
   permissionLaterButton: 'અત્યારે નહીં',
   heroTitle: 'ખરીદતા પહેલા કોઈપણ દવાની સાચી કિંમત જાણો.',
@@ -650,6 +1024,66 @@ const gu: TranslationStrings = {
   emptyTitle: 'સાચી કિંમત જાણવા કોઈપણ દવા શોધો',
   emptyDesc: 'સમગ્ર ભારતની એક જ ચકાસાયેલ MRP જોવા માટે ઉપર દવાનું નામ લખો.',
   footerNote: 'Savora માત્ર દર્દીઓની જાગૃતિ માટે એક સ્વતંત્ર ભાવ-ચકાસણી પ્લેટફોર્મ છે.',
+  authBadge: 'અખિલ ભારતીય સત્તાવાર MRP ચકાસણી',
+  authSubtitle: 'અખિલ ભારતીય દવાઓના સત્તાવાર ભાવ ચકાસવા માટે સાઇન ઇન કરો અથવા ખાતું બનાવો.',
+  signInTab: 'સાઇન ઇન',
+  signUpTab: 'સાઇન અપ',
+  continueWithGoogle: 'Google વડે ચાલુ રાખો',
+  orShort: 'અથવા',
+  orEmailDivider: 'અથવા ઇમેઇલ વડે ચાલુ રાખો',
+  fullNameLabel: 'પૂરું નામ',
+  fullNamePlaceholder: 'તમારું નામ લખો',
+  emailLabel: 'ઇમેઇલ સરનામું',
+  emailPlaceholder: 'you@example.com',
+  passwordLabel: 'પાસવર્ડ',
+  passwordPlaceholder: 'ઓછામાં ઓછા 6 અક્ષરો',
+  signInSubmit: 'Savora માં સાઇન ઇન કરો',
+  signUpSubmit: 'ખાતું બનાવો',
+  signingInLabel: 'સાઇન ઇન થાય છે...',
+  signingUpLabel: 'ખાતું બને છે...',
+  signOutButton: 'સાઇન આઉટ',
+  emailNotVerifiedBanner:
+    'તમારો શોધ ઇતિહાસ સાચવવા ઇમેઇલ ચકાસો. તમે હજુ પણ દવાના ભાવ જોઈ શકો છો.',
+  resendVerificationButton: 'ચકાસણી ઇમેઇલ ફરી મોકલો',
+  refreshVerificationButton: 'મેં ચકાસ્યું છે',
+  verificationSentNote: 'ચકાસણી ઇમેઇલ મોકલાયો છે. તમારું ઇનબોક્સ તપાસો.',
+  recentChecksTitle: 'તમારી તાજેતરની ભાવ ચકાસણીઓ',
+  viewRecordButton: 'સંપૂર્ણ કેટલોગ રેકોર્ડ',
+  hideRecordButton: 'કેટલોગ રેકોર્ડ છુપાવો',
+  catalogRecordTitle: 'ચકાસાયેલ ઉત્પાદન કેટલોગ રેકોર્ડ',
+  productIdLabel: 'ઉત્પાદન ID',
+  genericNameLabel: 'જેનેરિક નામ',
+  brandNameLabel: 'બ્રાન્ડ નામ',
+  medicineSystemLabel: 'ચિકિત્સા પદ્ધતિ',
+  dosageFormLabel: 'ડોઝ સ્વરૂપ',
+  strengthLabel: 'ક્ષમતા / સ્ટ્રેન્થ',
+  regulatoryLabel: 'નિયમનકારી વર્ગ',
+  barcodeLabel: 'બારકોડ / GTIN',
+  availabilityLabel: 'ઉપલબ્ધતા',
+  priceComparisonLabel: 'ભાવ ચકાસણી સારાંશ',
+  lastUpdatedLabel: 'છેલ્લે અપડેટ કરેલ',
+  menuButtonLabel: 'મેનુ',
+  lightModeLabel: 'લાઇટ થીમ',
+  darkModeLabel: 'ડાર્ક થીમ',
+  verifiedMrpAccess: 'ચકાસાયેલ MRP એક્સેસ',
+  loginCountLabel: 'લૉગિન',
+  drawerFooterTagline: 'Savora · અખિલ ભારતીય MRP ચકાસણી',
+  noMatchErrorText: '285-દવા કેટલોગમાં "{query}" માટે કોઈ મેચ મળ્યો નથી. કૃપા કરીને સ્પેલિંગ તપાસો.',
+  childrenAgeLabel: 'બાળકો (12 વર્ષથી નાના)',
+  adultsAgeLabel: 'કિશોરો અને પુખ્ત (12–64 વર્ષ)',
+  seniorsAgeLabel: 'વરિષ્ઠ નાગરિકો (65+ વર્ષ)',
+  childrenDosageFallback:
+    'વજન મુજબ ડોઝ માટે બાળરોગ નિષ્ણાતની સલાહ લો; પુખ્ત ક્ષમતાની ગોળીઓ નાના બાળકો માટે નથી.',
+  adultsDosageRxFallback: 'માન્ય ડૉક્ટર દ્વારા જણાવેલ ડોઝ અને સમયગાળા મુજબ જ લો.',
+  adultsDosageOtcFallback: 'પેક પર છાપેલ સૂચનાઓનું પાલન કરો અને દૈનિક મર્યાદા ન ઓળંગો.',
+  seniorsDosageFallback:
+    'કિડની, લિવર અથવા હૃદયની તકલીફ હોય તો ડૉક્ટરના માર્ગદર્શન હેઠળ જ વાપરો.',
+  safetyNoteFallback:
+    'નિર્ધારિત માત્રાથી વધુ ન લો. ગર્ભવતી મહિલાઓ અથવા અન્ય દવાઓ લેતા દર્દીઓ ડૉક્ટરની સલાહ લે.',
+  whyToTakeFallbackNote:
+    '{name} ({composition}) નો ઉપયોગ {category} શ્રેણીમાં તેના સક્રિય ઘટકની સારવાર માટે થાય છે. ચોક્કસ સલાહ માટે ડૉક્ટરને પૂછો.',
+  descriptionFallbackNote:
+    '{name} {system} ધોરણો મુજબ {dosageForm} ({packSize}) રૂપે ઉપલબ્ધ છે. પેકની સૂચનાઓ મુજબ ડોઝ લો.',
 };
 
 const kn: TranslationStrings = {
@@ -659,10 +1093,23 @@ const kn: TranslationStrings = {
   cameraModalTitle: 'ಔಷಧ ಫೋಟೋ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ',
   cameraModalSubtitle: 'ಬೆಲೆ ನೋಡಲು ಫೋಟೋ ತೆಗೆಯಿರಿ ಅಥವಾ ಮೀಡಿಯಾದಿಂದ ಆಯ್ಕೆಮಾಡಿ',
   capturePhotoButton: 'ಫೋಟೋ ತೆಗೆದು ಬೆಲೆ ನೋಡಿ',
+  takePhotoFallbackButton: 'ಸಾಧನದ ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ',
+  enableLiveCameraButton: 'ಲೈವ್ ಕ್ಯಾಮೆರಾ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
+  waitingCameraLabel: 'ಕ್ಯಾಮೆರಾ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ... ಕೇಳಿದರೆ ಅನುಮತಿ ನೀಡಿ.',
+  openNewTabCameraLabel: 'ಲೈವ್ ಕ್ಯಾಮೆರಾಕ್ಕಾಗಿ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ',
   uploadMediaButton: 'ಮೀಡಿಯಾ ಆಯ್ಕೆಮಾಡಿ',
+  switchCameraButton: 'ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ',
   retakePhotoButton: 'ಮತ್ತೆ ಫೋಟೋ ತೆಗೆಯಿರಿ',
   identifyingPhotoLabel: 'ಫೋಟೋದಿಂದ ಔಷಧದ ಹೆಸರನ್ನು ಓದಲಾಗುತ್ತಿದೆ...',
+  cameraPermissionDenied:
+    'ಲೈವ್ ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ಕೆಳಗಿನ ಸಾಧನ ಕ್ಯಾಮೆರಾ ಅಥವಾ ಮೀಡಿಯಾ ಬಳಸಿ ಅಥವಾ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.',
+  iframeCameraBlockedNote:
+    'ಈ ಪೂರ್ವವೀಕ್ಷಣೆ ವಿಂಡೋದಲ್ಲಿ ಲೈವ್ ಕ್ಯಾಮೆರಾ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ಕೆಳಗೆ ಸಾಧನ ಕ್ಯಾಮೆರಾ ಅಥವಾ ಮೀಡಿಯಾ ಆಯ್ಕೆಮಾಡಿ.',
+  serverRequiredPhotoNote:
+    'ಫೋಟೋ ಗುರುತಿಸುವಿಕೆಗೆ ಪೂರ್ಣ Savora ಸರ್ವರ್ ಅಗತ್ಯವಿದೆ. ದಯವಿಟ್ಟು ಹುಡುಕಾಟ ಬಾರ್‌ನಲ್ಲಿ ಔಷಧದ ಹೆಸರನ್ನು ಟೈಪ್ ಮಾಡಿ.',
   permissionBannerTitle: 'ಕ್ಯಾಮೆರಾ ಮತ್ತು ಮೀಡಿಯಾ ಅನುಮತಿ ನೀಡಿ',
+  permissionBannerDesc:
+    'ಔಷಧ ಪಟ್ಟಿಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಅಥವಾ ಉಳಿಸಿದ ಫೋಟೋಗಳಿಂದ ತಕ್ಷಣ ಬೆಲೆ ಪರಿಶೀಲಿಸಲು ಅನುಮತಿ ನೀಡಿ.',
   permissionAllowButton: 'ಅನುಮತಿಸಿ',
   permissionLaterButton: 'ಈಗ ಬೇಡ',
   heroTitle: 'ಖರೀದಿಸುವ ಮೊದಲು ಯಾವುದೇ ಔಷಧದ ನೈಜ ಬೆಲೆಯನ್ನು ತಿಳಿಯಿರಿ.',
@@ -713,6 +1160,66 @@ const kn: TranslationStrings = {
   emptyTitle: 'ನೈಜ ಬೆಲೆಯನ್ನು ತಿಳಿಯಲು ಯಾವುದೇ ಔಷಧವನ್ನು ಹುಡುಕಿ',
   emptyDesc: 'ಭಾರತದಾದ್ಯಂತ ಪರಿಶೀಲಿಸಿದ ಒಂದೇ MRP ನೋಡಲು ಮೇಲೆ ಔಷಧದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.',
   footerNote: 'Savora ರೋಗಿಗಳ ಜಾಗೃತಿಗಾಗಿ ಮಾತ್ರ ಇರುವ ಸ್ವತಂತ್ರ ಬೆಲೆ-ಪರಿಶೀಲನಾ ವೇದಿಕೆಯಾಗಿದೆ.',
+  authBadge: 'ಅಖಿಲ ಭಾರತ ಅಧಿಕೃತ MRP ಪರಿಶೀಲನೆ',
+  authSubtitle: 'ಅಧಿಕೃತ ಅಖಿಲ ಭಾರತ ಔಷಧ ಬೆಲೆಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಸೈನ್ ಇನ್ ಮಾಡಿ ಅಥವಾ ಖಾತೆ ರಚಿಸಿ.',
+  signInTab: 'ಸೈನ್ ಇನ್',
+  signUpTab: 'ಸೈನ್ ಅಪ್',
+  continueWithGoogle: 'Google ಜೊತೆ ಮುಂದುವರಿಸಿ',
+  orShort: 'ಅಥವಾ',
+  orEmailDivider: 'ಅಥವಾ ಇಮೇಲ್‌ನೊಂದಿಗೆ ಮುಂದುವರಿಸಿ',
+  fullNameLabel: 'ಪೂರ್ಣ ಹೆಸರು',
+  fullNamePlaceholder: 'ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ',
+  emailLabel: 'ಇಮೇಲ್ ವಿಳಾಸ',
+  emailPlaceholder: 'you@example.com',
+  passwordLabel: 'ಪಾಸ್‌ವರ್ಡ್',
+  passwordPlaceholder: 'ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು',
+  signInSubmit: 'Savora ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ',
+  signUpSubmit: 'ಖಾತೆ ರಚಿಸಿ',
+  signingInLabel: 'ಸೈನ್ ಇನ್ ಆಗುತ್ತಿದೆ...',
+  signingUpLabel: 'ಖಾತೆ ರಚಿಸಲಾಗುತ್ತಿದೆ...',
+  signOutButton: 'ಸೈನ್ ಔಟ್',
+  emailNotVerifiedBanner:
+    'ನಿಮ್ಮ ಹುಡುಕಾಟ ಇತಿಹಾಸವನ್ನು ಉಳಿಸಲು ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ. ನೀವು ಈಗಲೂ ಔಷಧ ಬೆಲೆಗಳನ್ನು ನೋಡಬಹುದು.',
+  resendVerificationButton: 'ಪರಿಶೀಲನೆ ಇಮೇಲ್ ಮತ್ತೆ ಕಳುಹಿಸಿ',
+  refreshVerificationButton: 'ನಾನು ಪರಿಶೀಲಿಸಿದ್ದೇನೆ',
+  verificationSentNote: 'ಪರಿಶೀಲನೆ ಇಮೇಲ್ ಕಳುಹಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್ ಪರಿಶೀಲಿಸಿ.',
+  recentChecksTitle: 'ನಿಮ್ಮ ಇತ್ತೀಚಿನ ಬೆಲೆ ಪರಿಶೀಲನೆಗಳು',
+  viewRecordButton: 'ಪೂರ್ಣ ಕ್ಯಾಟಲಾಗ್ ದಾಖಲೆ',
+  hideRecordButton: 'ಕ್ಯಾಟಲಾಗ್ ದಾಖಲೆ ಮರೆಮಾಡಿ',
+  catalogRecordTitle: 'ಪರಿಶೀಲಿಸಿದ ಉತ್ಪನ್ನ ಕ್ಯಾಟಲಾಗ್ ದಾಖಲೆ',
+  productIdLabel: 'ಉತ್ಪನ್ನ ID',
+  genericNameLabel: 'ಜೆನೆರಿಕ್ ಹೆಸರು',
+  brandNameLabel: 'ಬ್ರ್ಯಾಂಡ್ ಹೆಸರು',
+  medicineSystemLabel: 'ವೈದ್ಯಕೀಯ ಪದ್ಧತಿ',
+  dosageFormLabel: 'ಪ್ರಮಾಣದ ರೂಪ',
+  strengthLabel: 'ಶಕ್ತಿ / ಸಾಮರ್ಥ್ಯ',
+  regulatoryLabel: 'ನಿಯಂತ್ರಕ ವರ್ಗ',
+  barcodeLabel: 'ಬಾರ್‌ಕೋಡ್ / GTIN',
+  availabilityLabel: 'ಲಭ್ಯತೆ',
+  priceComparisonLabel: 'ಬೆಲೆ ಪರಿಶೀಲನೆ ಸಾರಾಂಶ',
+  lastUpdatedLabel: 'ಕೊನೆಯ ನವೀಕರಣ',
+  menuButtonLabel: 'ಮೆನು',
+  lightModeLabel: 'ಲೈಟ್ ಥೀಮ್',
+  darkModeLabel: 'ಡಾರ್ಕ್ ಥೀಮ್',
+  verifiedMrpAccess: 'ಪರಿಶೀಲಿಸಿದ MRP ಪ್ರವೇಶ',
+  loginCountLabel: 'ಲಾಗಿನ್‌ಗಳು',
+  drawerFooterTagline: 'Savora · ಅಖಿಲ ಭಾರತ MRP ಪರಿಶೀಲನೆ',
+  noMatchErrorText: '285-ಔಷಧ ಕ್ಯಾಟಲಾಗ್‌ನಲ್ಲಿ "{query}" ಗೆ ಯಾವುದೇ ಹೊಂದಾಣಿಕೆ ಕಂಡುಬಂದಿಲ್ಲ. ಕಾಗುಣಿತ ಪರಿಶೀಲಿಸಿ.',
+  childrenAgeLabel: 'ಮಕ್ಕಳು (12 ವರ್ಷದೊಳಗೆ)',
+  adultsAgeLabel: 'ಹದಿಹರೆಯದವರು ಮತ್ತು ವಯಸ್ಕರು (12–64 ವರ್ಷ)',
+  seniorsAgeLabel: 'ಹಿರಿಯ ನಾಗರಿಕರು (65+ ವರ್ಷ)',
+  childrenDosageFallback:
+    'ತೂಕದ ಆಧಾರದ ಡೋಸ್‌ಗಾಗಿ ಮಕ್ಕಳ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ; ವಯಸ್ಕರ ಮಾತ್ರೆಗಳು ಚಿಕ್ಕ ಮಕ್ಕಳಿಗೆ ಸೂಕ್ತವಲ್ಲ.',
+  adultsDosageRxFallback: 'ಪರವಾನಗಿ ಪಡೆದ ವೈದ್ಯರು ಸೂಚಿಸಿದ ಡೋಸ್ ಮತ್ತು ಅವಧಿಯಂತೆ ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳಿ.',
+  adultsDosageOtcFallback: 'ಪ್ಯಾಕ್‌ನಲ್ಲಿ ಮುದ್ರಿಸಿದ ಸೂಚನೆಗಳನ್ನು ಪಾಲಿಸಿ ಮತ್ತು ದೈನಂದಿನ ಮಿತಿಯನ್ನು ಮೀರಬೇಡಿ.',
+  seniorsDosageFallback:
+    'ಕಿಡ್ನಿ, ಲಿವರ್ ಅಥವಾ ಹೃದಯ ಸಮಸ್ಯೆಗಳಿದ್ದರೆ ವೈದ್ಯಕೀಯ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಬಳಸಿ.',
+  safetyNoteFallback:
+    'ಶಿಫಾರಸು ಮಾಡಿದ ಪ್ರಮಾಣವನ್ನು ಮೀರಬೇಡಿ. ಗರ್ಭಿಣಿಯರು ಅಥವಾ ಇತರ ಔಷಧಗಳನ್ನು ಸೇವಿಸುತ್ತಿರುವವರು ವೈದ್ಯರ ಸಲಹೆ ಪಡೆಯಿರಿ.',
+  whyToTakeFallbackNote:
+    '{name} ({composition}) ಅನ್ನು {category} ವಿಭಾಗದಲ್ಲಿ ಸಕ್ರಿಯ ಘಟಕದ ಚಿಕಿತ್ಸೆಗಾಗಿ ಬಳಸಲಾಗುತ್ತದೆ. ವೈದ್ಯರಿಂದ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.',
+  descriptionFallbackNote:
+    '{name} {system} ಮಾನದಂಡಗಳ ಅಡಿಯಲ್ಲಿ {dosageForm} ({packSize}) ರೂಪದಲ್ಲಿ ಲಭ್ಯವಿದೆ. ಪ್ಯಾಕ್ ಸೂಚನೆಗಳನ್ನು ಅನುಸರಿಸಿ.',
 };
 
 const ml: TranslationStrings = {
@@ -722,10 +1229,23 @@ const ml: TranslationStrings = {
   cameraModalTitle: 'മരുന്ന് ഫോട്ടോ സ്കാൻ ചെയ്യുക',
   cameraModalSubtitle: 'വില പരിശോധിക്കാൻ ഫോട്ടോ എടുക്കുകയോ മീഡിയയിൽ നിന്ന് തിരഞ്ഞെടുക്കുകയോ ചെയ്യുക',
   capturePhotoButton: 'ഫോട്ടോ എടുത്ത് വില കാണുക',
+  takePhotoFallbackButton: 'ഉപകരണ ക്യാമറ തുറക്കുക',
+  enableLiveCameraButton: 'ലൈവ് ക്യാമറ വീണ്ടും ശ്രമിക്കുക',
+  waitingCameraLabel: 'ക്യാമറ തുടങ്ങുന്നു... ആവശ്യപ്പെട്ടാൽ അനുമതി നൽകുക.',
+  openNewTabCameraLabel: 'ലൈവ് ക്യാമറയ്ക്കായി പുതിയ ടാബിൽ തുറക്കുക',
   uploadMediaButton: 'മീഡിയ തിരഞ്ഞെടുക്കുക',
+  switchCameraButton: 'ക്യാമറ മാറ്റുക',
   retakePhotoButton: 'വീണ്ടും എടുക്കുക',
   identifyingPhotoLabel: 'ഫോട്ടോയിൽ നിന്ന് മരുന്നിന്റെ പേര് വായിക്കുന്നു...',
+  cameraPermissionDenied:
+    'ലൈവ് ക്യാമറ അനുമതി തടഞ്ഞിരിക്കുന്നു. താഴെ ഉപകരണ ക്യാമറയോ മീഡിയയോ ഉപയോഗിക്കുക അല്ലെങ്കിൽ പുതിയ ടാബിൽ തുറക്കുക.',
+  iframeCameraBlockedNote:
+    'ഈ പ്രിവ്യൂ വിൻഡോയിൽ ലൈവ് ക്യാമറ പരിമിതപ്പെടുത്തിയിരിക്കുന്നു. ഉപകരണ ക്യാമറയോ മീഡിയയോ തിരഞ്ഞെടുക്കുക.',
+  serverRequiredPhotoNote:
+    'ഫോട്ടോ തിരിച്ചറിയലിന് പൂർണ്ണ Savora സെർവർ ആവശ്യമാണ്. സെർച്ച് ബാറിൽ മരുന്നിന്റെ പേര് ടൈപ്പ് ചെയ്യുക.',
   permissionBannerTitle: 'ക്യാമറയും മീഡിയയും അനുവദിക്കുക',
+  permissionBannerDesc:
+    'മരുന്ന് പായ്ക്കുകൾ സ്കാൻ ചെയ്യാനോ സേവ് ചെയ്ത ഫോട്ടോകളിൽ നിന്ന് വില നോക്കാനോ അനുമതി നൽകുക.',
   permissionAllowButton: 'അനുവദിക്കുക',
   permissionLaterButton: 'ഇപ്പോൾ വേണ്ട',
   heroTitle: 'വാങ്ങുന്നതിന് മുമ്പ് ഏത് മരുന്നിന്റെയും യഥാർത്ഥ വില അറിയുക.',
@@ -776,6 +1296,66 @@ const ml: TranslationStrings = {
   emptyTitle: 'യഥാർത്ഥ വില അറിയാൻ ഏതെങ്കിലും മരുന്ന് തിരയുക',
   emptyDesc: 'ഇന്ത്യയിലുടനീളമുള്ള ഏകീകൃത MRP കാണുന്നതിന് മുകളിൽ മരുന്നിന്റെ പേര് നൽകുക.',
   footerNote: 'രോഗികളുടെ ബോധവൽക്കരണത്തിനായുള്ള ഒരു സ്വതന്ത്ര വില പരിശോധനാ പ്ലാറ്റ്‌ഫോം മാത്രമാണ് Savora.',
+  authBadge: 'അഖിലേന്ത്യാ ഔദ്യോഗിക MRP പരിശോധന',
+  authSubtitle: 'ഔദ്യോഗിക അഖിലേന്ത്യാ മരുന്ന് വിലകൾ പരിശോധിക്കാൻ സൈൻ ഇൻ ചെയ്യുക അല്ലെങ്കിൽ അക്കൗണ്ട് തുറക്കുക.',
+  signInTab: 'സൈൻ ഇൻ',
+  signUpTab: 'സൈൻ അപ്പ്',
+  continueWithGoogle: 'Google വഴി തുടരുക',
+  orShort: 'അല്ലെങ്കിൽ',
+  orEmailDivider: 'അല്ലെങ്കിൽ ഇമെയിൽ വഴി തുടരുക',
+  fullNameLabel: 'പൂർണ്ണമായ പേര്',
+  fullNamePlaceholder: 'നിങ്ങളുടെ പേര് നൽകുക',
+  emailLabel: 'ഇമെയിൽ വിലാസം',
+  emailPlaceholder: 'you@example.com',
+  passwordLabel: 'പാസ്‌വേഡ്',
+  passwordPlaceholder: 'കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ',
+  signInSubmit: 'Savora-യിൽ സൈൻ ഇൻ ചെയ്യുക',
+  signUpSubmit: 'അക്കൗണ്ട് സൃഷ്ടിക്കുക',
+  signingInLabel: 'സൈൻ ഇൻ ചെയ്യുന്നു...',
+  signingUpLabel: 'അക്കൗണ്ട് സൃഷ്ടിക്കുന്നു...',
+  signOutButton: 'സൈൻ ഔട്ട്',
+  emailNotVerifiedBanner:
+    'നിങ്ങളുടെ തിരയൽ ചരിത്രം സംരക്ഷിക്കാൻ ഇമെയിൽ സ്ഥിരീകരിക്കുക. ഇപ്പോഴും മരുന്ന് വിലകൾ പരിശോധിക്കാം.',
+  resendVerificationButton: 'സ്ഥിരീകരണ ഇമെയിൽ വീണ്ടും അയയ്ക്കുക',
+  refreshVerificationButton: 'ഞാൻ സ്ഥിരീകരിച്ചു',
+  verificationSentNote: 'സ്ഥിരീകരണ ഇമെയിൽ അയച്ചു. ഇൻബോക്സ് പരിശോധിക്കുക.',
+  recentChecksTitle: 'നിങ്ങളുടെ സമീപകാല വില പരിശോധനകൾ',
+  viewRecordButton: 'പൂർണ്ണ കാറ്റലോഗ് രേഖ',
+  hideRecordButton: 'കാറ്റലോഗ് രേഖ മറയ്ക്കുക',
+  catalogRecordTitle: 'പരിശോധിച്ച ഉൽപ്പന്ന കാറ്റലോഗ് രേഖ',
+  productIdLabel: 'ഉൽപ്പന്ന ID',
+  genericNameLabel: 'ജനറിക് പേര്',
+  brandNameLabel: 'ബ്രാൻഡ് പേര്',
+  medicineSystemLabel: 'ചികിത്സാ രീതി',
+  dosageFormLabel: 'ഡോസ് രൂപം',
+  strengthLabel: 'ശക്തി / അളവ്',
+  regulatoryLabel: 'നിയന്ത്രണ വിഭാഗം',
+  barcodeLabel: 'ബാർകോഡ് / GTIN',
+  availabilityLabel: 'ലഭ്യത',
+  priceComparisonLabel: 'വില പരിശോധന സംഗ്രഹം',
+  lastUpdatedLabel: 'അവസാനം പുതുക്കിയത്',
+  menuButtonLabel: 'മെനു',
+  lightModeLabel: 'ലൈറ്റ് തീം',
+  darkModeLabel: 'ഡാർക്ക് തീം',
+  verifiedMrpAccess: 'പരിശോധിച്ച MRP ആക്സസ്',
+  loginCountLabel: 'ലോഗിനുകൾ',
+  drawerFooterTagline: 'Savora · അഖിലേന്ത്യാ MRP പരിശോധന',
+  noMatchErrorText: '285-മരുന്ന് പട്ടികയിൽ "{query}" എന്നതിന് ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല. അക്ഷരത്തെറ്റ് പരിശോധിക്കുക.',
+  childrenAgeLabel: 'കുട്ടികൾ (12 വയസ്സിന് താഴെ)',
+  adultsAgeLabel: 'കൗമാരക്കാരും മുതിർന്നവരും (12–64 വയസ്സ്)',
+  seniorsAgeLabel: 'മുതിർന്ന പൗരന്മാർ (65+ വയസ്സ്)',
+  childrenDosageFallback:
+    'ഭാരത്തിനനുസരിച്ചുള്ള ഡോസിനായി ശിശുരോഗ വിദഗ്ധനെ സമീപിക്കുക; മുതിർന്നവരുടെ ഗുളികകൾ കുട്ടികൾക്കുള്ളതല്ല.',
+  adultsDosageRxFallback: 'അംഗീകൃത ഡോക്ടർ നിർദ്ദേശിച്ച അളവിലും കാലയളവിലും മാത്രം കഴിക്കുക.',
+  adultsDosageOtcFallback: 'പായ്ക്കിൽ അച്ചടിച്ച നിർദ്ദേശങ്ങൾ പാലിച്ച് പ്രതിദിന പരിധി കവിയാതിരിക്കുക.',
+  seniorsDosageFallback:
+    'വൃക്ക, കരൾ, ഹൃദയ സംബന്ധമായ അസുഖങ്ങൾ ഉണ്ടെങ്കിൽ ഡോക്ടറുടെ നിർദ്ദേശപ്രകാരം ഉപയോഗിക്കുക.',
+  safetyNoteFallback:
+    'നിർദ്ദേശിച്ച അളവിൽ കൂടുതൽ കഴിക്കരുത്. ഗർഭിണികളോ മറ്റ് മരുന്നുകൾ കഴിക്കുന്നവരോ ഡോക്ടറെ സമീപിക്കുക.',
+  whyToTakeFallbackNote:
+    '{name} ({composition}) {category} വിഭാഗത്തിലെ ചികിത്സാ ആവശ്യങ്ങൾക്കായി ഉപയോഗിക്കുന്നു. ഡോക്ടറുമായി ഉറപ്പുവരുത്തുക.',
+  descriptionFallbackNote:
+    '{name} {system} മാനദണ്ഡപ്രകാരം {dosageForm} ({packSize}) രൂപത്തിൽ ലഭ്യമാണ്. പായ്ക്ക് നിർദ്ദേശങ്ങൾ പാലിക്കുക.',
 };
 
 const pa: TranslationStrings = {
@@ -785,10 +1365,23 @@ const pa: TranslationStrings = {
   cameraModalTitle: 'ਦਵਾਈ ਦੀ ਫੋਟੋ ਸਕੈਨ ਕਰੋ',
   cameraModalSubtitle: 'ਕੀਮਤ ਵੇਖਣ ਲਈ ਫੋਟੋ ਖਿੱਚੋ ਜਾਂ ਮੀਡੀਆ ਤੋਂ ਚੁਣੋ',
   capturePhotoButton: 'ਫੋਟੋ ਖਿੱਚੋ ਅਤੇ ਕੀਮਤ ਵੇਖੋ',
+  takePhotoFallbackButton: 'ਡਿਵਾਈਸ ਕੈਮਰਾ ਖੋਲ੍ਹੋ',
+  enableLiveCameraButton: 'ਲਾਈਵ ਕੈਮਰਾ ਮੁੜ ਚਲਾਓ',
+  waitingCameraLabel: 'ਕੈਮਰਾ ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ... ਪੁੱਛੇ ਜਾਣ ਤੇ ਇਜਾਜ਼ਤ ਦਿਓ।',
+  openNewTabCameraLabel: 'ਲਾਈਵ ਕੈਮਰੇ ਲਈ ਨਵੇਂ ਟੈਬ ਵਿੱਚ ਖੋਲ੍ਹੋ',
   uploadMediaButton: 'ਮੀਡੀਆ ਚੁਣੋ',
+  switchCameraButton: 'ਕੈਮਰਾ ਬਦਲੋ',
   retakePhotoButton: 'ਦੁਬਾਰਾ ਫੋਟੋ ਲਓ',
   identifyingPhotoLabel: 'ਫੋਟੋ ਤੋਂ ਦਵਾਈ ਦਾ ਨਾਮ ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ...',
+  cameraPermissionDenied:
+    'ਲਾਈਵ ਕੈਮਰਾ ਇਜਾਜ਼ਤ ਬੰਦ ਹੈ। ਹੇਠਾਂ ਡਿਵਾਈਸ ਕੈਮਰਾ ਜਾਂ ਮੀਡੀਆ ਵਰਤੋ ਜਾਂ ਨਵੇਂ ਟੈਬ ਵਿੱਚ ਖੋਲ੍ਹੋ।',
+  iframeCameraBlockedNote:
+    'ਇਸ ਪ੍ਰੀਵਿਊ ਵਿੰਡੋ ਵਿੱਚ ਲਾਈਵ ਕੈਮਰਾ ਸੀਮਤ ਹੈ। ਹੇਠਾਂ ਡਿਵਾਈਸ ਕੈਮਰਾ ਜਾਂ ਮੀਡੀਆ ਚੁਣੋ।',
+  serverRequiredPhotoNote:
+    'ਫੋਟੋ ਪਛਾਣ ਲਈ ਪੂਰਾ Savora ਸਰਵਰ ਲੋੜੀਂਦਾ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਸਰਚ ਬਾਰ ਵਿੱਚ ਦਵਾਈ ਦਾ ਨਾਮ ਲਿਖੋ।',
   permissionBannerTitle: 'ਕੈਮਰਾ ਅਤੇ ਮੀਡੀਆ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ',
+  permissionBannerDesc:
+    'ਦਵਾਈ ਦੇ ਪੱਤੇ ਸਕੈਨ ਕਰਨ ਜਾਂ ਗੈਲਰੀ ਦੀਆਂ ਫੋਟੋਆਂ ਰਾਹੀਂ ਤੁਰੰਤ ਕੀਮਤ ਜਾਂਚਣ ਲਈ ਇਜਾਜ਼ਤ ਦਿਓ।',
   permissionAllowButton: 'ਇਜਾਜ਼ਤ ਦਿਓ',
   permissionLaterButton: 'ਹੁਣ ਨਹੀਂ',
   heroTitle: 'ਖਰੀਦਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿਸੇ ਵੀ ਦਵਾਈ ਦੀ ਅਸਲ ਕੀਮਤ ਜਾਣੋ।',
@@ -839,6 +1432,66 @@ const pa: TranslationStrings = {
   emptyTitle: 'ਅਸਲ ਕੀਮਤ ਜਾਣਨ ਲਈ ਕੋਈ ਵੀ ਦਵਾਈ ਖੋਜੋ',
   emptyDesc: 'ਪੂਰੇ ਭਾਰਤ ਦੀ ਇੱਕ ਪ੍ਰਮਾਣਿਤ MRP ਵੇਖਣ ਲਈ ਉੱਪਰ ਦਵਾਈ ਦਾ ਨਾਮ ਲਿਖੋ।',
   footerNote: 'Savora ਮਰੀਜ਼ਾਂ ਦੀ ਜਾਗਰੂਕਤਾ ਲਈ ਇੱਕ ਸੁਤੰਤਰ ਕੀਮਤ-ਜਾਂਚ ਪਲੇਟਫਾਰਮ ਹੈ।',
+  authBadge: 'ਅਖਿਲ ਭਾਰਤੀ ਅਧਿਕਾਰਤ MRP ਤਸਦੀਕ',
+  authSubtitle: 'ਅਧਿਕਾਰਤ ਅਖਿਲ ਭਾਰਤੀ ਦਵਾਈਆਂ ਦੀਆਂ ਕੀਮਤਾਂ ਦੀ ਜਾਂਚ ਕਰਨ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ ਜਾਂ ਖਾਤਾ ਬਣਾਓ।',
+  signInTab: 'ਸਾਈਨ ਇਨ',
+  signUpTab: 'ਸਾਈਨ ਅੱਪ',
+  continueWithGoogle: 'Google ਨਾਲ ਜਾਰੀ ਰੱਖੋ',
+  orShort: 'ਜਾਂ',
+  orEmailDivider: 'ਜਾਂ ਈਮੇਲ ਨਾਲ ਜਾਰੀ ਰੱਖੋ',
+  fullNameLabel: 'ਪੂਰਾ ਨਾਮ',
+  fullNamePlaceholder: 'ਆਪਣਾ ਨਾਮ ਲਿਖੋ',
+  emailLabel: 'ਈਮੇਲ ਪਤਾ',
+  emailPlaceholder: 'you@example.com',
+  passwordLabel: 'ਪਾਸਵਰਡ',
+  passwordPlaceholder: 'ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰ',
+  signInSubmit: 'Savora ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ',
+  signUpSubmit: 'ਖਾਤਾ ਬਣਾਓ',
+  signingInLabel: 'ਸਾਈਨ ਇਨ ਹੋ ਰਿਹਾ ਹੈ...',
+  signingUpLabel: 'ਖਾਤਾ ਬਣ ਰਿਹਾ ਹੈ...',
+  signOutButton: 'ਸਾਈਨ ਆਊਟ',
+  emailNotVerifiedBanner:
+    'ਆਪਣੀ ਖੋਜ ਹਿਸਟਰੀ ਸੁਰੱਖਿਅਤ ਕਰਨ ਲਈ ਈਮੇਲ ਤਸਦੀਕ ਕਰੋ। ਤੁਸੀਂ ਅਜੇ ਵੀ ਦਵਾਈਆਂ ਦੀਆਂ ਕੀਮਤਾਂ ਵੇਖ ਸਕਦੇ ਹੋ।',
+  resendVerificationButton: 'ਤਸਦੀਕ ਈਮੇਲ ਦੁਬਾਰਾ ਭੇਜੋ',
+  refreshVerificationButton: 'ਮੈਂ ਤਸਦੀਕ ਕਰ ਦਿੱਤਾ ਹੈ',
+  verificationSentNote: 'ਤਸਦੀਕ ਈਮੇਲ ਭੇਜ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਆਪਣਾ ਇਨਬਾਕਸ ਵੇਖੋ।',
+  recentChecksTitle: 'ਤੁਹਾਡੀਆਂ ਹਾਲੀਆ ਕੀਮਤ ਜਾਂਚਾਂ',
+  viewRecordButton: 'ਪੂਰਾ ਕੈਟਾਲਾਗ ਵੇਰਵਾ',
+  hideRecordButton: 'ਕੈਟਾਲਾਗ ਵੇਰਵਾ ਲੁਕਾਓ',
+  catalogRecordTitle: 'ਤਸਦੀਕਸ਼ੁਦਾ ਉਤਪਾਦ ਕੈਟਾਲਾਗ ਰਿਕਾਰਡ',
+  productIdLabel: 'ਉਤਪਾਦ ID',
+  genericNameLabel: 'ਜੈਨਰਿਕ ਨਾਮ',
+  brandNameLabel: 'ਬ੍ਰਾਂਡ ਨਾਮ',
+  medicineSystemLabel: 'ਇਲਾਜ ਪ੍ਰਣਾਲੀ',
+  dosageFormLabel: 'ਖੁਰਾਕ ਰੂਪ',
+  strengthLabel: 'ਤਾਕਤ / ਮਾਤਰਾ',
+  regulatoryLabel: 'ਨਿਯਮਕ ਸ਼੍ਰੇਣੀ',
+  barcodeLabel: 'ਬਾਰਕੋਡ / GTIN',
+  availabilityLabel: 'ਉਪਲਬਧਤਾ',
+  priceComparisonLabel: 'ਕੀਮਤ ਤਸਦੀਕ ਸਾਰ',
+  lastUpdatedLabel: 'ਆਖਰੀ ਅੱਪਡੇਟ',
+  menuButtonLabel: 'ਮੇਨੂ',
+  lightModeLabel: 'ਲਾਈਟ ਥੀਮ',
+  darkModeLabel: 'ਡਾਰਕ ਥੀਮ',
+  verifiedMrpAccess: 'ਤਸਦੀਕਸ਼ੁਦਾ MRP ਪਹੁੰਚ',
+  loginCountLabel: 'ਲਾਗਇਨ',
+  drawerFooterTagline: 'Savora · ਅਖਿਲ ਭਾਰਤੀ MRP ਤਸਦੀਕ',
+  noMatchErrorText: '285-ਦਵਾਈ ਕੈਟਾਲਾਗ ਵਿੱਚ "{query}" ਲਈ ਕੋਈ ਮੇਲ ਨਹੀਂ ਮਿਲਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਸਪੈਲਿੰਗ ਜਾਂਚੋ।',
+  childrenAgeLabel: 'ਬੱਚੇ (12 ਸਾਲ ਤੋਂ ਘੱਟ)',
+  adultsAgeLabel: 'ਕਿਸ਼ੋਰ ਅਤੇ ਬਾਲਗ (12–64 ਸਾਲ)',
+  seniorsAgeLabel: 'ਸੀਨੀਅਰ ਨਾਗਰਿਕ (65+ ਸਾਲ)',
+  childrenDosageFallback:
+    'ਭਾਰ ਅਨੁਸਾਰ ਖੁਰਾਕ ਲਈ ਬੱਚਿਆਂ ਦੇ ਡਾਕਟਰ ਦੀ ਸਲਾਹ ਲਓ; ਬਾਲਗਾਂ ਦੀਆਂ ਗੋਲੀਆਂ ਛੋਟੇ ਬੱਚਿਆਂ ਲਈ ਨਹੀਂ ਹੁੰਦੀਆਂ।',
+  adultsDosageRxFallback: 'ਲਾਇਸੰਸਸ਼ੁਦਾ ਡਾਕਟਰ ਵੱਲੋਂ ਦੱਸੀ ਖੁਰਾਕ ਅਤੇ ਸਮੇਂ ਅਨੁਸਾਰ ਹੀ ਲਓ।',
+  adultsDosageOtcFallback: 'ਪੈਕ ਉੱਤੇ ਛਪੀਆਂ ਹਦਾਇਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ ਅਤੇ ਰੋਜ਼ਾਨਾ ਸੀਮਾ ਤੋਂ ਵੱਧ ਨਾ ਲਓ।',
+  seniorsDosageFallback:
+    'ਜੇ ਗੁਰਦੇ, ਜਿਗਰ ਜਾਂ ਦਿਲ ਦੀ ਸਮੱਸਿਆ ਹੋਵੇ ਤਾਂ ਡਾਕਟਰੀ ਸਲਾਹ ਨਾਲ ਹੀ ਵਰਤੋਂ ਕਰੋ।',
+  safetyNoteFallback:
+    'ਦੱਸੀ ਗਈ ਮਾਤਰਾ ਤੋਂ ਵੱਧ ਨਾ ਲਓ। ਗਰਭਵਤੀ ਔਰਤਾਂ ਜਾਂ ਹੋਰ ਦਵਾਈਆਂ ਲੈਣ ਵਾਲੇ ਮਰੀਜ਼ ਡਾਕਟਰ ਨਾਲ ਸਲਾਹ ਕਰਨ।',
+  whyToTakeFallbackNote:
+    '{name} ({composition}) ਦੀ ਵਰਤੋਂ {category} ਸ਼੍ਰੇਣੀ ਅਧੀਨ ਇਸ ਦੇ ਕਿਰਿਆਸ਼ੀਲ ਤੱਤ ਦੇ ਇਲਾਜ ਲਈ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਡਾਕਟਰ ਤੋਂ ਪੁਸ਼ਟੀ ਕਰੋ।',
+  descriptionFallbackNote:
+    '{name} {system} ਮਾਪਦੰਡਾਂ ਤਹਿਤ {dosageForm} ({packSize}) ਵਜੋਂ ਉਪਲਬਧ ਹੈ। ਪੈਕ ਦੀਆਂ ਹਦਾਇਤਾਂ ਅਨੁਸਾਰ ਖੁਰਾਕ ਲਓ।',
 };
 
 export const TRANSLATIONS: Record<LanguageCode, TranslationStrings> = {

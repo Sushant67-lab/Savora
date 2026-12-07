@@ -1,9 +1,11 @@
 import type {
   CatalogSuggestion,
+  LanguageCode,
   MedicineCatalogRecord,
   MedicineCategory,
   MedicineComparisonResult,
 } from '../types/medicine';
+import { TRANSLATIONS } from '../i18n/translations';
 import { buildMasterCatalogueSeed } from '../../server/masterCatalogueSeed';
 
 let cachedRecords: MedicineCatalogRecord[] | null = null;
@@ -162,7 +164,8 @@ export function suggestOfflineCatalog(
 
 export function searchOfflineCatalog(
   query: string,
-  category: MedicineCategory = 'all'
+  category: MedicineCategory = 'all',
+  language: LanguageCode = 'en'
 ): MedicineComparisonResult | null {
   const records = getRecords();
   const qNorm = normalizeText(query);
@@ -186,6 +189,7 @@ export function searchOfflineCatalog(
     return null;
   }
 
+  const tr = TRANSLATIONS[language] ?? TRANSLATIONS.en;
   const rxRequired = best.prescriptionRequired === 'Yes';
   const displayName =
     best.strength &&
@@ -195,6 +199,17 @@ export function searchOfflineCatalog(
       : best.brandName;
 
   const composition = best.activeIngredients || best.genericMedicineName;
+
+  const whyToTake = tr.whyToTakeFallbackNote
+    .replace('{name}', displayName)
+    .replace('{composition}', composition)
+    .replace('{category}', best.productCategory);
+
+  const description = tr.descriptionFallbackNote
+    .replace('{name}', displayName)
+    .replace('{dosageForm}', best.dosageForm)
+    .replace('{packSize}', best.packSize)
+    .replace('{system}', best.medicineSystem);
 
   return {
     medicineName: displayName,
@@ -207,28 +222,23 @@ export function searchOfflineCatalog(
     prescriptionRequired: rxRequired,
     shortSummary: best.priceComparison,
     clinicalGuide: {
-      whyToTake: `${displayName} (${composition}) is used for clinical indications associated with its active formulation in ${best.productCategory}. Confirm exact therapeutic suitability with a licensed doctor or pharmacist.`,
-      description: `${displayName} is supplied as ${best.dosageForm} (${best.packSize}) under ${best.medicineSystem} medicine standards. Follow printed pack instructions and take doses at regular intervals.`,
+      whyToTake,
+      description,
       ageWiseDosage: [
         {
-          ageGroup: 'Children (Under 12 years)',
-          dosage:
-            'Consult a pediatrician for weight-based dosing; adult-strength formulations are generally not intended for young children unless prescribed.',
+          ageGroup: tr.childrenAgeLabel,
+          dosage: tr.childrenDosageFallback,
         },
         {
-          ageGroup: 'Teens & Adults (12–64 years)',
-          dosage: rxRequired
-            ? 'Take strictly in the dose and duration prescribed by a licensed physician.'
-            : 'Follow the standard printed pack instructions and do not exceed the recommended daily limit.',
+          ageGroup: tr.adultsAgeLabel,
+          dosage: rxRequired ? tr.adultsDosageRxFallback : tr.adultsDosageOtcFallback,
         },
         {
-          ageGroup: 'Senior Citizens (65+ years)',
-          dosage:
-            'Use under medical guidance, particularly if there is a history of kidney, liver, or cardiovascular conditions.',
+          ageGroup: tr.seniorsAgeLabel,
+          dosage: tr.seniorsDosageFallback,
         },
       ],
-      safetyNote:
-        'Do not exceed the recommended dose or duration. Consult a registered doctor before use if pregnant, breastfeeding, or taking other medicines.',
+      safetyNote: tr.safetyNoteFallback,
     },
     catalogRecord: best,
     genericAlternative: null,

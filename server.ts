@@ -6,6 +6,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
 import type {
+  LanguageCode,
   MedicineCatalogRecord,
   MedicineCategory,
   MedicineClinicalGuide,
@@ -14,6 +15,7 @@ import type {
   GroundingSource,
   GenericAlternative,
 } from "./src/types/medicine.ts";
+import { TRANSLATIONS } from "./src/i18n/translations.ts";
 import {
   browseCatalogEntries,
   findExactBrandCatalogMatch,
@@ -578,8 +580,10 @@ function buildClinicalGuide(
   enrichment: GeminiEnrichment | null,
   medicineName: string,
   composition: string,
-  rxRequired: boolean
+  rxRequired: boolean,
+  language: string
 ): MedicineClinicalGuide {
+  const tr = TRANSLATIONS[language as LanguageCode] ?? TRANSLATIONS.en;
   const validDosages = Array.isArray(enrichment?.ageWiseDosage)
     ? enrichment.ageWiseDosage
         .filter((item) => item?.ageGroup?.trim() && item?.dosage?.trim())
@@ -592,35 +596,38 @@ function buildClinicalGuide(
   return {
     whyToTake:
       enrichment?.whyToTake?.trim() ||
-      `${medicineName}${composition ? ` (${composition})` : ""} is used to treat conditions indicated by its active formulation. Confirm the exact therapeutic purpose with a licensed doctor or pharmacist.`,
+      tr.whyToTakeFallbackNote
+        .replace("{name}", medicineName)
+        .replace("{composition}", composition || medicineName)
+        .replace("{category}", rxRequired ? tr.rxRequired : tr.otcAvailable),
     description:
       enrichment?.detailedDescription?.trim() ||
       enrichment?.shortSummary?.trim() ||
-      `${medicineName} is a ${rxRequired ? "prescription" : "standard"} pharmaceutical formulation containing ${composition || medicineName}. Follow the label instructions and take doses at evenly spaced intervals.`,
+      tr.descriptionFallbackNote
+        .replace("{name}", medicineName)
+        .replace("{dosageForm}", rxRequired ? tr.rxRequired : tr.otcAvailable)
+        .replace("{packSize}", composition || medicineName)
+        .replace("{system}", "Indian"),
     ageWiseDosage:
       validDosages.length > 0
         ? validDosages
         : [
             {
-              ageGroup: "Children (Under 12 years)",
-              dosage:
-                "Consult a pediatrician for weight-based dosing; adult-strength tablets or capsules are generally not intended for young children unless specifically prescribed.",
+              ageGroup: tr.childrenAgeLabel,
+              dosage: tr.childrenDosageFallback,
             },
             {
-              ageGroup: "Teens & Adults (12–64 years)",
+              ageGroup: tr.adultsAgeLabel,
               dosage: rxRequired
-                ? "Take strictly in the dose and duration prescribed by a licensed physician."
-                : "Follow the standard printed strip dosage instructions and do not exceed the recommended daily limit.",
+                ? tr.adultsDosageRxFallback
+                : tr.adultsDosageOtcFallback,
             },
             {
-              ageGroup: "Senior Citizens (65+ years)",
-              dosage:
-                "Use under medical guidance, especially if there is any history of kidney, liver, or cardiovascular conditions.",
+              ageGroup: tr.seniorsAgeLabel,
+              dosage: tr.seniorsDosageFallback,
             },
           ],
-    safetyNote:
-      enrichment?.safetyNote?.trim() ||
-      "Do not exceed the recommended dose or duration. Consult a registered doctor before use if pregnant, breastfeeding, or taking other medicines.",
+    safetyNote: enrichment?.safetyNote?.trim() || tr.safetyNoteFallback,
   };
 }
 
@@ -800,7 +807,8 @@ async function searchLiveIndianPharmacies(
       enrichment,
       finalMedicineName,
       finalComposition,
-      rxRequired
+      rxRequired,
+      language
     ),
     genericAlternative,
     listings,
@@ -933,7 +941,8 @@ async function buildResultFromCatalogRecord(
       enrichment,
       displayName,
       record.activeIngredients || record.genericMedicineName,
-      rxRequired
+      rxRequired,
+      language
     ),
     catalogRecord: record,
     genericAlternative: null,
