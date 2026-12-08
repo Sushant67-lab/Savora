@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { onAuthStateChanged, sendEmailVerification, signOut, type User } from 'firebase/auth';
+import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
 import type { Timestamp } from 'firebase/firestore';
-import { Camera, Clock, Loader2, MailCheck, X } from 'lucide-react';
+import { Camera, Clock, Loader2, X } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { auth, getDb, handleFirestoreError, OperationType } from './firebase';
 import type {
@@ -48,7 +48,11 @@ const API_SEARCH_TIMEOUT_MS = 9000;
 function isStaticGitHubPagesHost(): boolean {
   if (typeof window === 'undefined') return false;
   const host = window.location.hostname.toLowerCase();
-  return host.endsWith('.github.io');
+  const isCapacitorNative = Boolean(
+    (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor
+      ?.isNativePlatform?.()
+  );
+  return host.endsWith('.github.io') || isCapacitorNative;
 }
 
 function getInitialLanguage(): LanguageCode {
@@ -91,8 +95,6 @@ function SavoraApp() {
   const [user, setUser] = useState<User | null>(null);
   const [emailVerified, setEmailVerified] = useState(false);
   const [userDisplayName, setUserDisplayName] = useState<string | null>(null);
-  const [verificationBusy, setVerificationBusy] = useState(false);
-  const [verificationSent, setVerificationSent] = useState(false);
   const [loginCount, setLoginCount] = useState<number | null>(null);
   const [profileReady, setProfileReady] = useState(false);
   const [recentSearches, setRecentSearches] = useState<RecentSearchItem[]>([]);
@@ -148,7 +150,6 @@ function SavoraApp() {
         setUser(firebaseUser);
         setEmailVerified(Boolean(firebaseUser?.emailVerified));
         setUserDisplayName(firebaseUser?.displayName || firebaseUser?.email || null);
-        setVerificationSent(false);
         setAuthReady(true);
         if (!firebaseUser) {
           setLoginCount(null);
@@ -177,7 +178,6 @@ function SavoraApp() {
   const refreshEmailVerificationStatus = useCallback(async () => {
     const activeUser = auth.currentUser;
     if (!activeUser) return;
-    setVerificationBusy(true);
     try {
       await activeUser.reload();
       const reloadedUser = auth.currentUser;
@@ -189,8 +189,6 @@ function SavoraApp() {
       setUserDisplayName(reloadedUser?.displayName || reloadedUser?.email || null);
     } catch {
       // Ignore transient network errors when polling verification
-    } finally {
-      setVerificationBusy(false);
     }
   }, []);
 
@@ -660,20 +658,6 @@ function SavoraApp() {
     setCameraOpen(true);
   }
 
-  async function handleResendVerification() {
-    const activeUser = auth.currentUser;
-    if (!activeUser) return;
-    setVerificationBusy(true);
-    try {
-      await sendEmailVerification(activeUser);
-      setVerificationSent(true);
-    } catch {
-      // Ignore rate-limit errors silently if sent repeatedly
-    } finally {
-      setVerificationBusy(false);
-    }
-  }
-
   async function handleSignOut() {
     await signOut(auth);
   }
@@ -710,47 +694,6 @@ function SavoraApp() {
         onSignOut={() => void handleSignOut()}
         t={t}
       />
-
-      {!emailVerified && (
-        <div className="bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-900">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-start sm:items-center gap-3 min-w-0">
-              <div className="p-2 bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 rounded-lg shrink-0">
-                <MailCheck className="w-4 h-4 text-amber-700 dark:text-amber-400" aria-hidden="true" />
-              </div>
-              <div className="min-w-0 space-y-0.5">
-                <p className="text-xs sm:text-sm font-medium text-amber-950 dark:text-amber-100 leading-snug">
-                  {t.emailNotVerifiedBanner}
-                  {user.email ? ` (${user.email})` : ''}
-                </p>
-                {verificationSent && (
-                  <p className="text-xs text-teal-800 dark:text-teal-300 font-medium">
-                    {t.verificationSentNote}
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <button
-                type="button"
-                disabled={verificationBusy}
-                onClick={() => void handleResendVerification()}
-                className="px-3.5 py-2 min-h-[36px] bg-white dark:bg-slate-900 hover:bg-amber-100/70 dark:hover:bg-slate-800 border border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200 text-xs font-medium rounded-lg transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
-              >
-                {t.resendVerificationButton}
-              </button>
-              <button
-                type="button"
-                disabled={verificationBusy}
-                onClick={() => void refreshEmailVerificationStatus()}
-                className="px-3.5 py-2 min-h-[36px] bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-xs font-medium rounded-lg transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
-              >
-                {t.refreshVerificationButton}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       <AnimatePresence>
         {showPermissionPrompt && (

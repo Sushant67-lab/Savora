@@ -113,6 +113,17 @@ export function AuthGate({
 
   async function handleGoogleSignIn() {
     setErrorMessage(null);
+    const isCapacitorNative = Boolean(
+      (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor
+        ?.isNativePlatform?.()
+    );
+    if (isCapacitorNative) {
+      setErrorMessage(
+        'Google Sign-In popups are restricted inside Android app WebViews. Please sign in or create an account with your Email & Password above.'
+      );
+      return;
+    }
+
     setIsGoogleLoading(true);
     let timeoutId: number | undefined;
     try {
